@@ -43,7 +43,7 @@ if s == 404:
 
 files = []
 for dirpath, dirs, names in os.walk(ROOT):
-    dirs[:] = [x for x in dirs if x not in ("__pycache__",)]
+    dirs[:] = [x for x in dirs if x not in ("__pycache__", ".wrangler")]
     for n in names:
         if n.endswith((".pyc",)): continue
         full = os.path.join(dirpath, n)
@@ -71,14 +71,14 @@ if s != 200:
 # --- Deploy (staging without build scripts) ---
 stage = "/tmp/epubtoaudiobook-dist"
 shutil.rmtree(stage, ignore_errors=True)
-shutil.copytree(ROOT, stage, ignore=shutil.ignore_patterns("*.py", "__pycache__"))
+shutil.copytree(ROOT, stage, ignore=shutil.ignore_patterns("*.py", "__pycache__", ".wrangler"))
 entry = dynamic_credential_entry("custom.cloudflare")
 surrogate = str(entry["surrogate"]).strip()
 assert surrogate.startswith("hsurr:")
 env = dict(os.environ, CLOUDFLARE_API_TOKEN=surrogate, CLOUDFLARE_ACCOUNT_ID=ACCT)
 proc = subprocess.run(["npx", "-y", "wrangler@4", "pages", "deploy", stage,
                        "--project-name", REPO, "--branch", "main", "--commit-dirty=true"],
-                      capture_output=True, text=True, timeout=600, env=env, cwd=ROOT)
+                      capture_output=True, text=True, timeout=600, env=env, cwd=stage)
 print(proc.stdout[-2000:])
 if proc.stderr: print("STDERR (tail):", proc.stderr[-1000:])
 assert proc.returncode == 0, "wrangler deploy failed"
