@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPUB to MP3 — Convert an Ebook to Audio Files (WAV + M4B)</title>
+<meta name="description" content="Convert an EPUB to audio files for any player: chapter WAV downloads and one M4B with markers, convertible to MP3 in any audio tool. Start free; Pro removes the cap.">
+<link rel="canonical" href="https://epubtoaudiobook.online/epub-to-mp3/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="EPUB to MP3 — Convert an Ebook to Audio Files (WAV + M4B)">
+<meta property="og:description" content="Convert an EPUB to audio files for any player: chapter WAV downloads and one M4B with markers, convertible to MP3 in any audio tool. Start free; Pro removes the cap.">
+<meta property="og:url" content="https://epubtoaudiobook.online/epub-to-mp3/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EPUB to MP3 \u2014 Convert an Ebook to Audio Files (WAV + M4B)", "url": "https://epubtoaudiobook.online/epub-to-mp3/", "description": "Convert an EPUB to audio files for any player: chapter WAV downloads and one M4B with markers, convertible to MP3 in any audio tool. Start free; Pro removes the cap.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I get actual MP3 files?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. You get chapter WAV downloads and an M4B bundle; WAV converts to MP3 in any audio tool (64 kbps mono is plenty for speech). M4B is the native audiobook format and beats MP3 for chaptered listening."}}, {"@type": "Question", "name": "How big is a converted book?", "acceptedAnswer": {"@type": "Answer", "text": "WAV runs about 2.9 MB per minute, the M4B about 0.5 MB per minute, and a 64 kbps MP3 conversion about 0.48 MB per minute \u2014 roughly 290 MB for 10 hours."}}, {"@type": "Question", "name": "Which EPUBs convert?", "acceptedAnswer": {"@type": "Answer", "text": "Any DRM-free EPUB 2 or 3. Kindle AZW/KFX and other DRM-locked store files are not supported and we do not remove DRM."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free converts up to 150,000 characters per conversion with 4 core voices. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge" id="plan-badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></nav><span id="auth-slot"></span>
+</div></header>
+<main class="wrap">
+<h1>EPUB to MP3</h1>
+<p class="lede">Searching for EPUB to MP3 usually means: audio files I can play anywhere. You get chapter WAVs and a single M4B here — and this page explains honestly how that relates to MP3.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your EPUB here</strong></p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro removes the character cap</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
+</section>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<h2>Straight answer: WAV and M4B, not native MP3</h2>
+<p>The converter above narrates your EPUB chapter by chapter and exports <strong>lossless WAV per chapter</strong> plus <strong>one M4B</strong> (AAC with chapter markers) for audiobook apps. It does not emit .mp3 files directly. For most listeners that is better, not worse: M4B remembers your position and carries chapters, and WAV is a master you can convert losslessly to anything.</p>
+<p>If a specific player or car stereo truly only accepts MP3, convert the chapter WAVs with any audio tool — Audacity, ffmpeg (<code>ffmpeg -i chapter.wav chapter.mp3</code>), or your music app's convert function. Speech compresses beautifully: 64 kbps mono MP3 sounds clean and makes a 10-hour book roughly 290 MB. Keep the WAVs if storage allows; they are your masters.</p>
+<h2>Which export for which player?</h2>
+<table><tr><th>Player</th><th>Best export</th><th>Why</th></tr>
+<tr><td>Apple Books, VLC, audiobook apps</td><td>M4B</td><td>Chapter markers and position memory</td></tr>
+<tr><td>Car stereo, old MP3 player</td><td>WAV → MP3 (64 kbps mono)</td><td>Universal compatibility, small files</td></tr>
+<tr><td>Editing or re-narrating later</td><td>Chapter WAVs</td><td>Lossless masters, easy to trim and reorder</td></tr>
+<tr><td>Sharing with a beta reader</td><td>M4B</td><td>One file, chapters intact</td></tr></table>
+<p>New to the format side? The <a href="/epub-to-audio/">EPUB to audio</a> page compares WAV and M4B in depth, and <a href="/epub-to-audiobook/">EPUB to audiobook</a> covers chapter detection and getting a DRM-free EPUB.</p>
+
+<h2>Frequently asked questions</h2><details><summary>Do I get actual MP3 files?</summary><p>Not directly. You get chapter WAV downloads and an M4B bundle; WAV converts to MP3 in any audio tool (64 kbps mono is plenty for speech). M4B is the native audiobook format and beats MP3 for chaptered listening.</p></details><details><summary>How big is a converted book?</summary><p>WAV runs about 2.9 MB per minute, the M4B about 0.5 MB per minute, and a 64 kbps MP3 conversion about 0.48 MB per minute — roughly 290 MB for 10 hours.</p></details><details><summary>Which EPUBs convert?</summary><p>Any DRM-free EPUB 2 or 3. Kindle AZW/KFX and other DRM-locked store files are not supported and we do not remove DRM.</p></details><details><summary>What does it cost?</summary><p>Free converts up to 150,000 characters per conversion with 4 core voices. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
+</body></html>
