@@ -49,7 +49,7 @@ def tool_box(accept_hint):
   <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
   <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap and converts whole books in the cloud.</p>
 </section>
-<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 8 natural voices</span><span>✓ Pro: whole book in one click</span></div>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · more with Pro</span><span>✓ Pro: whole book in one click</span></div>
 <script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
 """
 
@@ -86,7 +86,7 @@ def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplic
 </head><body>
 <header><div class="wrap nav">
 <a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
-<span class="badge">Free · no sign-in</span>
+<span class="badge" id="plan-badge">Free · no sign-in</span>
 <nav>{nav}</nav><span id="auth-slot"></span>
 </div></header>
 <main class="wrap">
@@ -369,7 +369,7 @@ def simple(slug, title, desc, h1, body):
 <link rel="canonical" href="{url}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css"></head><body>
 <header><div class="wrap nav"><a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
-<span class="badge">Free · no sign-in</span><nav>{nav}</nav></div></header>
+<span class="badge" id="plan-badge">Free · no sign-in</span><nav>{nav}</nav><span id="auth-slot"></span></div></header>
 <main class="wrap"><h1>{h1}</h1>{body}</main>
 <footer><div class="wrap cols">
 <div><strong>EPUBtoAudiobook</strong></div>
@@ -397,15 +397,15 @@ urls.append(simple("terms", "Terms of Service — EPUBtoAudiobook",
 <p>Questions: <a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a>.</p>"""))
 
 urls.append(simple("privacy", "Privacy Policy — EPUBtoAudiobook",
-    "EPUBtoAudiobook privacy: your files are processed in your browser and never uploaded. No account, no tracking of your books.",
+    "EPUBtoAudiobook privacy: Free conversion runs on your device; Pro cloud conversion uploads only the text needed to generate your audiobook.",
     "Privacy Policy", """
 <p><em>Last updated: December 30, 2026.</em></p>
-<h2>Your files stay on your device</h2>
-<p>EPUB, PDF and text files you open here are parsed and narrated locally in your browser. They are not uploaded to our servers, and we never see their contents. The voice model is downloaded from a public CDN (jsDelivr / Hugging Face) on first use and cached by your browser.</p>
+<h2>Your files</h2>
+<p>On the Free plan, EPUB, PDF and text files you open here are parsed and narrated on your device and are not uploaded to our servers. If you use Pro cloud conversion, only the text needed to generate your audiobook is uploaded for processing. The voice model is downloaded from a public CDN (jsDelivr / Hugging Face) on first use and cached by your browser.</p>
 <h2>What we collect</h2>
 <p>No account is required for free conversion. If you sign in with Google, we store your email, name, profile picture and plan/expiry to operate your account; payment is processed by Waffo and we do not store card numbers. Like most websites, our hosting provider (Cloudflare) processes standard request logs such as IP address and user agent to serve pages and prevent abuse. If you email us, we use your address only to reply and to operate cancellation/refund requests.</p>
 <h2>Cookies</h2>
-<p>The converter itself sets no cookies. Your browser may cache the voice model and site assets so repeat visits are faster.</p>
+<p>Sign-in uses a session cookie to keep you logged in. The converter itself sets no tracking cookies. Your browser may cache the voice model and site assets so repeat visits are faster.</p>
 <h2>Contact</h2>
 <p>Privacy questions: <a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a>.</p>"""))
 
