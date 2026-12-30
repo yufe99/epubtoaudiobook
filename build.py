@@ -4,7 +4,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://epubtoaudiobook.online"
-NAV = [("EPUB", "/epub-to-audiobook/"), ("PDF", "/pdf-to-audiobook/"),
+NAV = [("EPUB", "/epub-to-audiobook/"), ("Ebook", "/ebook-to-audiobook/"), ("PDF", "/pdf-to-audiobook/"),
        ("Text", "/text-to-audiobook/"), ("Maker", "/audiobook-maker/"),
        ("Generator", "/ai-audiobook-generator/"), ("Pricing", "/pricing/")]
 
@@ -137,10 +137,10 @@ PRICING_CARDS = """
 urls = []
 
 # ---------------- Home: ai audiobook hub ----------------
-urls.append(page("", "AI Audiobook Generator — Turn Books into Audiobooks",
-    "Turn an EPUB, PDF or text file into a full AI audiobook. Start free; Pro removes the character cap with chapter WAV and M4B export.",
-    "AI Audiobook Generator",
-    "Drop in a book you own and listen to it. Start free with no account — upgrade to Pro when you want a whole novel converted without the character cap.",
+urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
+    "Create an AI audiobook from an EPUB, ebook, PDF or text file you own. Start free; Pro removes the character cap with chapter WAV and M4B export.",
+    "AI Audiobook",
+    "Turn a book you own into an AI audiobook and listen anywhere. Start free with no account — upgrade to Pro when you want a whole novel converted without the character cap. Comparing generator plans and limits? See the <a href=\"/ai-audiobook-generator/\">AI audiobook generator</a> page.",
     "book",
     """
 <h2>Free to start, Pro when the book is long</h2>
@@ -153,6 +153,7 @@ urls.append(page("", "AI Audiobook Generator — Turn Books into Audiobooks",
 <h2>Which format should you start from?</h2>
 <table><tr><th>Source</th><th>Best for</th><th>Watch out for</th></tr>
 <tr><td><a href="/epub-to-audiobook/">EPUB</a></td><td>Novels and ebooks — cleanest chapters</td><td>Must be DRM-free</td></tr>
+<tr><td><a href="/ebook-to-audiobook/">Ebook</a></td><td>Any DRM-free ebook you own</td><td>Kindle AZW/KFX not supported</td></tr>
 <tr><td><a href="/pdf-to-audiobook/">PDF</a></td><td>Reports, papers, course packs</td><td>Scanned PDFs need OCR first</td></tr>
 <tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr></table>
 <h2>Pricing</h2>""" + PRICING_CARDS,
@@ -343,6 +344,42 @@ urls.append(page("epub-to-audio", "EPUB to Audio — Convert Ebooks to Audio Fil
      ("Is the audio mine to keep?",
       "Yes — keep, copy and back up the audio you generate from your book.")]))
 
+# ---------------- Ebook ----------------
+urls.append(page("ebook-to-audiobook", "Ebook to Audiobook — Listen to Ebooks You Own",
+    "Turn a DRM-free ebook into an audiobook with real chapters, natural voices, WAV downloads and M4B export. Start free; Pro removes the character cap for whole books.",
+    "Ebook to Audiobook",
+    "Your ebook library, read aloud: drop in a DRM-free ebook you own and get a chaptered audiobook for walks, drives and chores.",
+    "ebook",
+    """
+<h2>Which ebooks can become audiobooks here?</h2>
+<p>The converter reads <strong>EPUB</strong> ebooks natively — chapters, headings and reading order come straight from the file — and also accepts PDF and plain-text editions of a book. What it cannot open is a DRM-locked store file: Kindle AZW/KFX, Apple Books and Kobo DRM titles stay locked, and we do not remove DRM. If your ebook came DRM-free, it converts; if it only exists inside a store app, check whether the publisher also sells or includes a DRM-free EPUB.</p>
+<table><tr><th>Ebook source</th><th>Converts?</th><th>Notes</th></tr>
+<tr><td>Project Gutenberg / Standard Ebooks</td><td>Yes</td><td>Clean EPUBs, excellent chapter structure — best first test</td></tr>
+<tr><td>Smashwords, Leanpub, publisher-direct</td><td>Yes</td><td>Usually sold DRM-free in EPUB</td></tr>
+<tr><td>Your own manuscript export</td><td>Yes</td><td>Word, Scrivener and Calibre all export EPUB</td></tr>
+<tr><td>Kindle AZW/KFX, Apple Books, Kobo DRM</td><td>No</td><td>DRM-protected; we do not strip DRM</td></tr>
+<tr><td>PDF edition of the book</td><td>Yes</td><td>Works, but chapters are guessed — see <a href="/pdf-to-audiobook/">PDF to audiobook</a></td></tr></table>
+<h2>Why an ebook makes a better audiobook than a PDF</h2>
+<p>An ebook already knows its own structure: where chapters start, which text is a heading, and what is front matter to skip. That is why the <a href="/epub-to-audiobook/">EPUB converter</a> produces clean, titled chapters while PDF extraction has to reconstruct paragraphs from glyph positions. If you own both formats of the same book, always start from the ebook.</p>
+<h2>Building a listening library from your ebooks</h2>
+<div class="grid">
+<div class="card"><h3>Finish the backlog</h3><p>The novels you bought and never opened become commute listening — generate a few chapters at a time on Free, or the whole book with Pro.</p></div>
+<div class="card"><h3>Re-read by ear</h3><p>Favorites narrated at 1.1× are a different experience: dialogue lands harder, and long descriptive passages stop being skippable.</p></div>
+<div class="card"><h3>Keep the files</h3><p>Export one M4B with chapter markers for Apple Books, or keep chapter WAVs as masters. The audio is yours to back up.</p></div>
+</div>
+<p>Want the generator view — Free limits versus Pro whole-book conversion? Compare on the <a href="/ai-audiobook-generator/">AI audiobook generator</a> page, or start from <a href="/text-to-audiobook/">pasted text</a> if your ebook is a draft.</p>
+""",
+    [("What ebook formats are supported?",
+      "EPUB ebooks convert natively with real chapters; PDF and plain-text editions also work. Kindle AZW/KFX and other DRM-protected store files are not supported, and we do not remove DRM."),
+     ("Can I convert an ebook I bought on Kindle?",
+      "Only if you also have a DRM-free EPUB of it — some publishers include one, and public-domain titles are free on Project Gutenberg. We cannot unlock Kindle files."),
+     ("Is converting my ebook legal?",
+      "Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio."),
+     ("How long does a whole ebook take?",
+      "Free converts up to 150,000 characters per conversion at standard speed, chapter by chapter. Pro removes the character cap for the whole book; cloud conversion is coming soon (planned)."),
+     ("Where do I listen to the finished audiobook?",
+      "Export the M4B and open it in Apple Books or VLC — chapter markers and position memory work like a commercial audiobook. Chapter WAVs play anywhere.")]))
+
 # ---------------- Pricing / Terms / Privacy (no tool box duplication issue: keep tool for pricing too) ----------------
 urls.append(page("pricing", "Pricing — Free to Start, Pro $4.99/month or $39/year",
     "EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro with no character cap $4.99/month or $39/year.",
@@ -441,5 +478,5 @@ open(os.path.join(ROOT, "README.md"), "w").write(
     "(Kokoro-82M TTS). Live at https://epubtoaudiobook.online\n\n"
     "- Free: 150,000 characters per conversion, no sign-in\n- Pro: no character cap, all 8 voices, commercial use; cloud/batch/mastering coming soon (planned)\n"
     "- Chapter WAV downloads + M4B export with chapter markers\n"
-    "- Pages: ai audiobook, epub/pdf/text to audiobook, audiobook maker/generator, epub to audio\n")
+    "- Pages: ai audiobook, epub/ebook/pdf/text to audiobook, audiobook maker/generator, epub to audio\n")
 print("\n".join(urls))
