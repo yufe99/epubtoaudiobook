@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiobook Maker — Make an Audiobook from Your Book, Free</title>
+<meta name="description" content="Make a complete audiobook from your EPUB, PDF or text free in your browser: chapters, voices, WAV downloads and M4B export with markers.">
+<link rel="canonical" href="https://epubtoaudiobook.online/audiobook-maker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Audiobook Maker — Make an Audiobook from Your Book, Free">
+<meta property="og:description" content="Make a complete audiobook from your EPUB, PDF or text free in your browser: chapters, voices, WAV downloads and M4B export with markers.">
+<meta property="og:url" content="https://epubtoaudiobook.online/audiobook-maker/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audiobook Maker \u2014 Make an Audiobook from Your Book, Free", "url": "https://epubtoaudiobook.online/audiobook-maker/", "description": "Make a complete audiobook from your EPUB, PDF or text free in your browser: chapters, voices, WAV downloads and M4B export with markers.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I sell an audiobook made here?", "acceptedAnswer": {"@type": "Answer", "text": "You own the audio you generate from text you have rights to. Store policies differ \u2014 Audible/ACX restricts AI narration, while direct sales are generally your call with honest labeling. Check current rules before listing."}}, {"@type": "Question", "name": "How long does making a full audiobook take?", "acceptedAnswer": {"@type": "Answer", "text": "Generation is around real-time or faster per chapter on a modern laptop. A 10-hour book is an overnight or background-tab job; chapters download as they finish."}}, {"@type": "Question", "name": "What format do audiobook apps want?", "acceptedAnswer": {"@type": "Answer", "text": "M4B with chapter markers \u2014 exactly what the export button produces. Chapter WAVs are your lossless masters."}}, {"@type": "Question", "name": "Can different characters have different voices?", "acceptedAnswer": {"@type": "Answer", "text": "Not in the free browser version \u2014 one narrator per book. Multi-voice casting is on the Pro roadmap."}}, {"@type": "Question", "name": "My manuscript is in Word. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Export it to EPUB (Word, Scrivener and Calibre all can) for clean chapters, or paste the text with \u201cChapter N\u201d headings."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Audiobook Maker</h1>
+<p class="lede">For authors and readers alike: turn a finished manuscript or a favorite ebook into a chaptered audiobook you can keep, share with beta readers, or sell later.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your manuscript here</strong></p>
+    <p>EPUB, PDF or TXT · processed 100% in your browser · no upload, no sign-in</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook — free</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free forever in your browser. First generation downloads the ~90 MB voice model once, then it is cached.</p>
+</section>
+<div class="trust"><span>✓ No upload — files stay on your device</span><span>✓ Whole books, no character cap</span><span>✓ Chapter WAV + M4B export</span><span>✓ No account needed</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<h2>Making an audiobook, step by step</h2>
+<div class="grid">
+<div class="card"><h3>1. Load the book</h3><p>EPUB gives the cleanest chapters; PDF and pasted text work too. Front matter is detected and can be unchecked.</p></div>
+<div class="card"><h3>2. Cast the voice</h3><p>Eight voices, American and British. Test with the sample, then generate one real chapter before committing to the whole book.</p></div>
+<div class="card"><h3>3. Generate &amp; export</h3><p>Download chapter WAVs as they finish, or bundle everything into one M4B with chapter markers for audiobook apps.</p></div>
+</div>
+<h2>For authors: what this is and isn't</h2>
+<p>An AI-narrated edition made here is perfect for beta readers, accessibility copies, and testing whether your book works in audio before paying a narrator. It is not a substitute for a professional production if you plan to sell on Audible — ACX currently requires human narration disclosure and has strict audio specs. For direct sales from your own site, many indie authors do ship AI narration with clear labeling; check each store's current policy first.</p>
+<h2>Quality checklist before a long run</h2>
+<p>Listen to one full chapter, not just the first minute. Check dialogue-heavy pages, numbers and dates, and any invented names — respell names phonetically in the source if needed. Pick a speed your listeners can follow (1.0× is roughly 150 words per minute). Then generate the rest in batches and keep the chapter WAVs as your masters.</p>
+
+<h2>Frequently asked questions</h2><details><summary>Can I sell an audiobook made here?</summary><p>You own the audio you generate from text you have rights to. Store policies differ — Audible/ACX restricts AI narration, while direct sales are generally your call with honest labeling. Check current rules before listing.</p></details><details><summary>How long does making a full audiobook take?</summary><p>Generation is around real-time or faster per chapter on a modern laptop. A 10-hour book is an overnight or background-tab job; chapters download as they finish.</p></details><details><summary>What format do audiobook apps want?</summary><p>M4B with chapter markers — exactly what the export button produces. Chapter WAVs are your lossless masters.</p></details><details><summary>Can different characters have different voices?</summary><p>Not in the free browser version — one narrator per book. Multi-voice casting is on the Pro roadmap.</p></details><details><summary>My manuscript is in Word. What do I do?</summary><p>Export it to EPUB (Word, Scrivener and Calibre all can) for clean chapters, or paste the text with “Chapter N” headings.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks,<br>privately, in your browser.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script>
+</body></html>
