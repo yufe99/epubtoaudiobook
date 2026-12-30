@@ -6,7 +6,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://epubtoaudiobook.online"
 NAV = [("EPUB", "/epub-to-audiobook/"), ("Ebook", "/ebook-to-audiobook/"), ("PDF", "/pdf-to-audiobook/"),
        ("Text", "/text-to-audiobook/"), ("Maker", "/audiobook-maker/"),
-       ("Generator", "/ai-audiobook-generator/"), ("Pricing", "/pricing/")]
+       ("Generator", "/ai-audiobook-generator/"), ("MP3", "/epub-to-mp3/"),
+       ("TXT", "/txt-to-audiobook/"), ("Book", "/book-to-audiobook/"),
+       ("PDF Audio", "/pdf-to-audio/"), ("Pricing", "/pricing/")]
 
 VOICES = [("af_heart", "Heart — warm American female (default)"),
           ("af_bella", "Bella — bright American female"),
@@ -146,13 +148,13 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
 <h2>Free to start, Pro when the book is long</h2>
 <p>The Free plan converts up to 150,000 characters at a time at standard speed — plenty for articles, papers and the first chapters of a novel. When you want the whole book in one conversion, <strong>Pro</strong> removes the character cap and unlocks all 8 voices and commercial use. Planned (coming soon): cloud whole-book conversion, batch library conversion, more languages, pronunciation dictionary, project history and M4B mastering. No credits to count, no per-character meter — one flat price.</p>
 <div class="grid">
-<div class="card"><h3>Whole books with Pro</h3><p>Free converts up to 150,000 characters at a time; Pro removes the cap so the entire book converts in one go. Cloud conversion is coming soon (planned).</p></div>
+<div class="card"><h3>Whole books with Pro</h3><p>Free converts up to 150,000 characters at a time; Pro removes the cap so the entire AI audiobook converts in one go. Cloud conversion is coming soon (planned).</p></div>
 <div class="card"><h3>Real chapters, real files</h3><p>Chapters are detected from the book structure, renamed if you like, then exported as individual WAV files or one M4B with chapter markers for Apple Books and VLC.</p></div>
 <div class="card"><h3>Natural voices, more with Pro</h3><p>Four core voices free, all 8 voices with Pro. More languages are coming soon (planned). Preview with the sample chapter before committing to a whole book.</p></div>
 </div>
 <h2>Which format should you start from?</h2>
 <table><tr><th>Source</th><th>Best for</th><th>Watch out for</th></tr>
-<tr><td><a href="/epub-to-audiobook/">EPUB</a></td><td>Novels and ebooks — cleanest chapters</td><td>Must be DRM-free</td></tr>
+<tr><td><a href="/epub-to-audiobook/">EPUB</a></td><td>Novels and ebooks — cleanest chapters for an EPUB to audiobook conversion</td><td>Must be DRM-free</td></tr>
 <tr><td><a href="/ebook-to-audiobook/">Ebook</a></td><td>Any DRM-free ebook you own</td><td>Kindle AZW/KFX not supported</td></tr>
 <tr><td><a href="/pdf-to-audiobook/">PDF</a></td><td>Reports, papers, course packs</td><td>Scanned PDFs need OCR first</td></tr>
 <tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr></table>
@@ -160,7 +162,7 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
     [("What does the Free plan include?",
       "Up to 150,000 characters per conversion at standard speed, 4 core voices, chapter WAV downloads and basic M4B export — no account needed. Pro removes the character cap and unlocks all 8 voices. Cloud conversion is coming soon (planned)."),
      ("Why upgrade to Pro?",
-      "Today Pro removes the character cap, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud whole-book conversion, batch library conversion, more languages, pronunciation dictionary, project history and M4B mastering."),
+      "Today Pro removes the character cap for a whole-book AI audiobook, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud whole-book conversion, batch library conversion, more languages, pronunciation dictionary, project history and M4B mastering."),
      ("What audio format do I get?",
       "Each chapter downloads as a WAV file, and you can export the whole book as a single M4B with chapter markers that Apple Books, VLC and most audiobook players understand."),
      ("Can I convert a Kindle book?",
@@ -379,6 +381,106 @@ urls.append(page("ebook-to-audiobook", "Ebook to Audiobook — Listen to Ebooks 
       "Free converts up to 150,000 characters per conversion at standard speed, chapter by chapter. Pro removes the character cap for the whole book; cloud conversion is coming soon (planned)."),
      ("Where do I listen to the finished audiobook?",
       "Export the M4B and open it in Apple Books or VLC — chapter markers and position memory work like a commercial audiobook. Chapter WAVs play anywhere.")]))
+
+# ---------------- Cluster batch 2026-12-30 ----------------
+urls.append(page("epub-to-mp3", "EPUB to MP3 — Convert an Ebook to Audio Files (WAV + M4B)",
+    "Convert an EPUB to audio files for any player: chapter WAV downloads and one M4B with markers, convertible to MP3 in any audio tool. Start free; Pro removes the cap.",
+    "EPUB to MP3",
+    "Searching for EPUB to MP3 usually means: audio files I can play anywhere. You get chapter WAVs and a single M4B here — and this page explains honestly how that relates to MP3.",
+    "EPUB",
+    """
+<h2>Straight answer: WAV and M4B, not native MP3</h2>
+<p>The converter above narrates your EPUB chapter by chapter and exports <strong>lossless WAV per chapter</strong> plus <strong>one M4B</strong> (AAC with chapter markers) for audiobook apps. It does not emit .mp3 files directly. For most listeners that is better, not worse: M4B remembers your position and carries chapters, and WAV is a master you can convert losslessly to anything.</p>
+<p>If a specific player or car stereo truly only accepts MP3, convert the chapter WAVs with any audio tool — Audacity, ffmpeg (<code>ffmpeg -i chapter.wav chapter.mp3</code>), or your music app's convert function. Speech compresses beautifully: 64 kbps mono MP3 sounds clean and makes a 10-hour book roughly 290 MB. Keep the WAVs if storage allows; they are your masters.</p>
+<h2>Which export for which player?</h2>
+<table><tr><th>Player</th><th>Best export</th><th>Why</th></tr>
+<tr><td>Apple Books, VLC, audiobook apps</td><td>M4B</td><td>Chapter markers and position memory</td></tr>
+<tr><td>Car stereo, old MP3 player</td><td>WAV → MP3 (64 kbps mono)</td><td>Universal compatibility, small files</td></tr>
+<tr><td>Editing or re-narrating later</td><td>Chapter WAVs</td><td>Lossless masters, easy to trim and reorder</td></tr>
+<tr><td>Sharing with a beta reader</td><td>M4B</td><td>One file, chapters intact</td></tr></table>
+<p>New to the format side? The <a href="/epub-to-audio/">EPUB to audio</a> page compares WAV and M4B in depth, and <a href="/epub-to-audiobook/">EPUB to audiobook</a> covers chapter detection and getting a DRM-free EPUB.</p>
+""",
+    [("Do I get actual MP3 files?",
+      "Not directly. You get chapter WAV downloads and an M4B bundle; WAV converts to MP3 in any audio tool (64 kbps mono is plenty for speech). M4B is the native audiobook format and beats MP3 for chaptered listening."),
+     ("How big is a converted book?",
+      "WAV runs about 2.9 MB per minute, the M4B about 0.5 MB per minute, and a 64 kbps MP3 conversion about 0.48 MB per minute — roughly 290 MB for 10 hours."),
+     ("Which EPUBs convert?",
+      "Any DRM-free EPUB 2 or 3. Kindle AZW/KFX and other DRM-locked store files are not supported and we do not remove DRM."),
+     ("What does it cost?",
+      "Free converts up to 150,000 characters per conversion with 4 core voices. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices.")]))
+urls.append(page("txt-to-audiobook", "TXT to Audiobook — Turn a Text File into Chaptered Audio",
+    "Convert a .txt or .md file to an audiobook: chapter splitting on headings, natural voices, WAV and M4B export. Start free, no sign-in; Pro removes the cap.",
+    "TXT to Audiobook",
+    "A plain text file is the most honest book format there is — no styling, no DRM, just words. Drop your .txt in and get chaptered audio back.",
+    "TXT file",
+    """
+<h2>Preparing a TXT file that narrates well</h2>
+<p>The splitter looks for lines starting with <strong>Chapter</strong>, <strong>Part</strong>, <strong>Book</strong> or <strong>Section</strong> plus a number. A Project Gutenberg text file usually already has them; a manuscript exported from Word may not. Two minutes of cleanup pays off: put each chapter heading on its own line, delete page-number artefacts, and replace runs of asterisks or underscores (scene-break ornaments) with a blank line, or the voice will try to read them.</p>
+<div class="grid">
+<div class="card"><h3>Gutenberg texts</h3><p>Public-domain .txt editions convert beautifully once the licence header at the top is deleted — or uncheck it as a chapter after loading.</p></div>
+<div class="card"><h3>Manuscripts &amp; drafts</h3><p>Export to .txt or .md from your writing app. Hearing dialogue read aloud exposes lines no human would say.</p></div>
+<div class="card"><h3>Notes &amp; documentation</h3><p>Lecture notes, runbooks and long READMEs become revision audio. Markdown symbols are mostly ignored by the voice.</p></div>
+</div>
+<h2>TXT vs pasting vs EPUB</h2>
+<p>Uploading a .txt and <a href="/text-to-audiobook/">pasting text</a> use the same engine; the file route wins for anything longer than a few pages because chapter headings survive intact. If you also have the book as a DRM-free EPUB, start there instead — <a href="/epub-to-audiobook/">EPUB conversion</a> reads real chapter titles from the book structure rather than guessing from headings.</p>
+""",
+    [("Which text files work?",
+      ".txt and .md files, dropped on the box above. UTF-8 encoding is safest for accented characters and curly quotes."),
+     ("How are chapters split in a TXT file?",
+      "Lines starting with Chapter, Part, Book or Section plus a number start a new chapter. Without headings, long text splits into roughly 9,000-character parts at paragraph breaks."),
+     ("Is there a length limit?",
+      "Free converts up to 150,000 characters per conversion — generate in batches, or let Pro remove the cap for the whole file."),
+     ("Does my text file get uploaded?",
+      "Conversion runs on your device today; the file is parsed and narrated locally. Planned Pro cloud conversion is coming soon and will be disclosed before launch.")]))
+urls.append(page("book-to-audiobook", "Book to Audiobook — Turn a Book You Own into Audio",
+    "Turn a book you own into an audiobook from its EPUB, PDF or text edition: real chapters, natural voices, WAV + M4B. Start free; Pro removes the character cap.",
+    "Book to Audiobook",
+    "The book is on your shelf or in your library app; the listening time is in your commute. Convert the edition you own into a chaptered audiobook and take it with you.",
+    "book",
+    """
+<h2>First: which edition of the book do you have?</h2>
+<table><tr><th>You have</th><th>Route</th><th>Notes</th></tr>
+<tr><td>DRM-free EPUB</td><td><a href="/epub-to-audiobook/">EPUB converter</a></td><td>Cleanest chapters, straight from the book structure</td></tr>
+<tr><td>PDF edition</td><td><a href="/pdf-to-audiobook/">PDF converter</a></td><td>Works well for reports and papers; scanned PDFs need OCR first</td></tr>
+<tr><td>Plain text / manuscript</td><td><a href="/txt-to-audiobook/">TXT converter</a></td><td>Add “Chapter N” lines for clean splitting</td></tr>
+<tr><td>Kindle / Apple Books / Kobo DRM</td><td>Not convertible here</td><td>We do not remove DRM; check if the publisher includes a DRM-free EPUB</td></tr>
+<tr><td>Print only</td><td>Find a digital edition</td><td>Public-domain titles are free on Project Gutenberg and Standard Ebooks</td></tr></table>
+<h2>Listening to a book that was never recorded</h2>
+<p>Most books never get a commercial audiobook: backlist titles, indie releases, textbooks, the novel your friend self-published. AI narration will not match a great human performance, but it is natural, consistent and available tonight — and for finishing a backlog on walks and drives, available beats perfect. Generate a chapter or two on Free, check the voice against the prose, then commit: Pro removes the 150,000-character cap so the whole book converts in one run, with all 8 voices.</p>
+<p>Authors converting their own book for beta readers or an accessibility edition should also read the <a href="/audiobook-maker/">audiobook maker</a> notes on store policies — Audible/ACX restricts AI narration, while direct sales are generally your call with honest labelling.</p>
+""",
+    [("Can I convert any book I own?",
+      "Any book you have as a DRM-free EPUB, PDF or text file. DRM-locked store editions (Kindle AZW/KFX, Apple Books, Kobo DRM) cannot be opened and we do not strip DRM."),
+     ("Is converting my book legal?",
+      "Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio."),
+     ("How long does a whole book take?",
+      "Roughly 850 characters become a minute of audio. Free converts up to 150,000 characters at a time, chapter by chapter; Pro removes the cap. Cloud conversion is coming soon (planned)."),
+     ("Where do I listen?",
+      "Export the M4B for Apple Books or VLC with chapter markers, or keep chapter WAVs for any player.")]))
+urls.append(page("pdf-to-audio", "PDF to Audio — Convert PDF Documents to Audio Files",
+    "Convert a PDF to audio files: chapter WAV downloads or one M4B, natural voices, on-device conversion. Start free; Pro removes the character cap.",
+    "PDF to Audio",
+    "Reports, papers and course packs, as audio files you can play anywhere. Extract the text, split it into sections, and download WAV chapters or a single M4B.",
+    "PDF",
+    """
+<h2>Audio files from a document, not a book</h2>
+<p>Not every PDF wants to be an “audiobook”. A 40-page report wants to be three audio files you finish on a train; a paper wants to be one track you replay before a meeting. This page uses the same engine as <a href="/pdf-to-audiobook/">PDF to audiobook</a> but framed around the files: sections become tracks, each track downloads as a WAV the moment it finishes, and the M4B bundle is there when you want the whole document as one chaptered file.</p>
+<h2>Making PDF audio that does not fight you</h2>
+<div class="grid">
+<div class="card"><h3>Check the text layer</h3><p>If you can select a sentence in your PDF reader, it converts. Scanned-image PDFs need OCR first — your scanner app probably already offers it.</p></div>
+<div class="card"><h3>Uncheck the furniture</h3><p>Appendices, reference lists and tables narrate badly. Uncheck those sections before generating and spend the time on prose.</p></div>
+<div class="card"><h3>Speed is a feature</h3><p>Documents tolerate 1.15–1.3× far better than novels. Generate at 1.0× and speed up in your player, so the file stays flexible.</p></div>
+</div>
+<p>Two-column academic layouts are rebuilt line by line from glyph positions, bare page numbers are dropped, and hyphenated words are rejoined. Dense equations will still sound like equations — no converter fixes notation, and anyone promising otherwise is selling something.</p>
+""",
+    [("What audio files do I get from a PDF?",
+      "A WAV file per section, downloadable as each finishes, plus an optional single M4B with chapter markers for audiobook apps."),
+     ("Why did my PDF produce no audio?",
+      "It is almost certainly a scanned-image PDF with no text layer. Run OCR first, then convert the OCR'd PDF here."),
+     ("Are headers and page numbers read aloud?",
+      "Bare page numbers are removed automatically. Repeated running headers can occasionally slip through; they are short and easy to tune out at speed."),
+     ("What does it cost?",
+      "Free converts up to 150,000 characters per conversion. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices.")]))
 
 # ---------------- Pricing / Terms / Privacy (no tool box duplication issue: keep tool for pricing too) ----------------
 urls.append(page("pricing", "Pricing — Free to Start, Pro $4.99/month or $39/year",
