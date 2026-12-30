@@ -28,7 +28,7 @@
    }else{
     var u=me.user||me,until=u.pro_active?new Date(u.pro_until).toLocaleDateString():"";
     box.innerHTML="<p><b>"+(u.name||"")+"</b> "+u.email+"</p><p>Plan: <b>"+u.plan_label+"</b>"+(until?" · until "+until:"")+"</p>"+
-    (u.pro_active?"<p>Cloud fast lane: on · batch queue: on · pronunciation dictionary: on"+(u.priority_queue?" · priority queue: on":"")+"</p><p>Cloud jobs used: "+(u.usage?u.usage.cloud_jobs:0)+"</p>":"<p>Free plan: up to 150,000 characters per conversion, 4 core voices. <a href='/pricing/'>Upgrade to Pro</a> for the cloud fast lane.</p>")+
+    (u.pro_active?"<p>Pro active: no character cap · all 8 voices · commercial use. Coming soon (planned): cloud conversion, batch queue, pronunciation dictionary"+(u.priority_queue?", priority queue":"")+"</p>":"<p>Free plan: up to 150,000 characters per conversion, 4 core voices. <a href='/pricing/'>Upgrade to Pro</a> to remove the character cap.</p>")+
     (u.pro_active?'<p>Cancel: email <a href="mailto:hello@epubtoaudiobook.online?subject=Cancel%20Pro">hello@epubtoaudiobook.online</a> subject “Cancel Pro”, at least 24 hours before renewal. Access continues to period end.</p>':"")+
     '<p><a href="/api/auth/logout">Sign out</a></p>';
    }
