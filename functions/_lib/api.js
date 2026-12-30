@@ -201,8 +201,19 @@ async function waffoReady(env) {
   return setup?.ready && setup.products?.monthly && setup.products?.yearly ? setup : null;
 }
 function waffoKeyBytes(raw) {
-  const s = String(raw || "").replace(/-----BEGIN [^-]+-----/g, "").replace(/-----END [^-]+-----/g, "").replace(/\s+/g, "");
+  // Accept PEM as pasted multi-line, one-line, or with literal \n escapes
+  // (dashboard paste often produces the latter; atob would throw -> 502).
+  const s = String(raw || "").trim().replace(/^["']|["']$/g, "")
+    .replace(/\\n/g, "\n").replace(/-----BEGIN [^-]+-----/g, "")
+    .replace(/-----END [^-]+-----/g, "").replace(/\s+/g, "");
   const bin = atob(s); return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+async function waffoKeyOk(env) {
+  try {
+    await crypto.subtle.importKey("pkcs8", waffoKeyBytes(waffoMode(env).privateKey),
+      { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+    return true;
+  } catch { return false; }
 }
 async function waffoPost(env, path, bodyObj) {
   const bodyStr = JSON.stringify(bodyObj);
@@ -239,7 +250,31 @@ async function waffoAdminSetup(request, env, url) {
   const existing = (await readWaffoSetup(env)) || {};
   const storeId = url.searchParams.get("storeId") || mode.storeId || existing.store_id || null;
   if (!storeId) return json({ ok: false, error: "store_id_required", environment: mode.environment, hint: `Set ${mode.storeIdName} var or visit /api/waffo/admin-setup?storeId=STO_xxx as owner.` }, 503);
+  // Pancake IDs are STO_xxx (Settings -> Store Profile in the existing
+  // merchant dashboard). A numeric id is the sandbox merchant number,
+  // not a store: Waffo rejects it and admin-setup surfaced that as 502.
+  if (!/^STO_[A-Za-z0-9]+$/.test(storeId)) return json({ ok: false, error: "store_id_invalid_format", environment: mode.environment, hint: `Expected STO_xxx from Waffo Pancake Settings -> Store Profile; got a non-STO id. Create store EPUBtoAudiobook under merchant ${env.WAFFO_MERCHANT_ID}, set ${mode.storeIdName}=STO_xxx, redeploy.` }, 503);
+  if (!/^MER_[A-Za-z0-9]+$/.test(String(env.WAFFO_MERCHANT_ID || ""))) return json({ ok: false, error: "merchant_id_invalid_format", hint: "WAFFO_MERCHANT_ID must be MER_xxx (API & Development page)." }, 503);
+  if (!(await waffoKeyOk(env))) return json({ ok: false, error: "private_key_invalid_format", environment: mode.environment, hint: `${mode.privateKeyName} is not a parseable RSA PKCS8 PEM private key. Create a ${mode.environment} API key in Waffo Pancake API & Development and paste the PEM (BEGIN PRIVATE KEY) as that secret.` }, 503);
   const products = { ...(existing.products || {}) }, createdNow = [];
+  // Remove the Waffo default $19 product: SDK has no delete, so
+  // deactivate (update-status inactive) any active $19 product that is
+  // not one of ours, then create the real $4.99/$39 products below.
+  const deactivatedDefault = [];
+  try {
+    const q = `query ($storeId: String!) { subscriptionProducts(storeId: $storeId) { id name status prices { currency priceInfo { amount } } } onetimeProducts(storeId: $storeId) { id name status prices { currency priceInfo { amount } } } }`;
+    const listed = await waffoPost(env, "/v1/graphql", { query: q, variables: { storeId } });
+    const gql = listed.data?.data || listed.data || {};
+    const ours = new Set(Object.values(products));
+    for (const [kind, list] of [["subscription", gql.subscriptionProducts], ["onetime", gql.onetimeProducts]]) {
+      for (const p of Array.isArray(list) ? list : []) {
+        const is19 = (p.prices || []).some((pr) => pr.currency === "USD" && Number(pr.priceInfo?.amount) === 19);
+        if (!is19 || ours.has(p.id) || String(p.status).toLowerCase() === "inactive") continue;
+        const off = await waffoPost(env, `/v1/actions/${kind}-product/update-status`, { id: p.id, status: "inactive" });
+        deactivatedDefault.push({ id: p.id, name: p.name, kind, http_status: off.status, ok: off.status < 300 });
+      }
+    }
+  } catch (e) { deactivatedDefault.push({ error: String(e && e.message || e) }); }
   for (const [planKey, plan] of Object.entries(PRODUCTS)) {
     if (products[planKey]) continue;
     const isSub = plan.kind === "subscription";
@@ -265,7 +300,7 @@ async function waffoAdminSetup(request, env, url) {
     webhook_url: WAFFO_WEBHOOK_URL, webhook_registered: webhookRegistered, webhook_events_v: 1, webhook_events: WAFFO_WEBHOOK_EVENTS,
     environment: mode.environment, test_mode: mode.test, at: new Date().toISOString() };
   await kvPut(env, mode.setupKey, setup);
-  return json({ ok: true, environment: mode.environment, test_mode: mode.test, created_now: createdNow, setup });
+  return json({ ok: true, environment: mode.environment, test_mode: mode.test, created_now: createdNow, deactivated_default_19: deactivatedDefault, setup });
 }
 
 // Guest checkout (Alexander 2026-12-29): clicking pay goes straight to
@@ -387,6 +422,16 @@ async function waffoWebhook(request, env) {
     return done("status_recorded", { environment: hookEnv });
   }
   if (order?.status === "credited" && !["subscription.renewed", "subscription.recovered"].includes(type)) return done("already_credited");
+  if (hookEnv === "test" && user.pro_environment === "prod" && user.plan === "pro") return done("ignored_test_over_prod", { environment: "test" });
+  const periodEnd = Date.parse(d.currentPeriodEnd || d.current_period_end || (d.subscription && d.subscription.currentPeriodEnd) || "");
+  user.plan = "pro";
+  user.pro_until = cappedProUntil(planKey, periodEnd, user, hookEnv, ["subscription.renewed", "subscription.recovered"].includes(type));
+  user.waffo_plan = planKey;
+  user.billing_period = planKey;
+  user.pro_source = hookEnv === "test" ? "test" : "waffo";
+  user.pro_environment = hookEnv;
+  user.subscription_status = "active";
+  if (typeof d.orderId === "string" && d.orderId.startsWith("ORD_")) user.waffo_order_id = d.orderId;
   user.updated_at = new Date().toISOString();
   await kvPut(env, userKey(email), user);
   if (order) { order.status = "credited"; order.credited_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }

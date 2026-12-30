@@ -2,29 +2,29 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pricing — Free to Start, Pro $4.99/month or $39/year</title>
-<meta name="description" content="EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro whole-book cloud conversion $4.99/month or $39/year.">
+<meta name="description" content="EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro with no character cap $4.99/month or $39/year.">
 <link rel="canonical" href="https://epubtoaudiobook.online/pricing/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Pricing — Free to Start, Pro $4.99/month or $39/year">
-<meta property="og:description" content="EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro whole-book cloud conversion $4.99/month or $39/year.">
+<meta property="og:description" content="EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro with no character cap $4.99/month or $39/year.">
 <meta property="og:url" content="https://epubtoaudiobook.online/pricing/"><meta property="og:type" content="website">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pricing \u2014 Free to Start, Pro $4.99/month or $39/year", "url": "https://epubtoaudiobook.online/pricing/", "description": "EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro whole-book cloud conversion $4.99/month or $39/year.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Pro ($4.99/month or $39/year) adds the cloud fast lane: faster cloud generation, more voices and languages, a pronunciation dictionary and batch queue. Yearly adds priority queue. Free keeps its 150,000-character allowance."}}, {"@type": "Question", "name": "Will the free version get capped later?", "acceptedAnswer": {"@type": "Answer", "text": "The Free plan keeps its 150,000-character per-conversion allowance; Pro is the whole-book option."}}, {"@type": "Question", "name": "How do I cancel Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Email hello@epubtoaudiobook.online with subject Cancel Pro at least 24 hours before renewal. Pro auto-renews until cancelled and access continues to the end of the paid period."}}, {"@type": "Question", "name": "Do you offer refunds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 14-day full refund on Pro: email hello@epubtoaudiobook.online. The free version needs no payment at all."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pricing \u2014 Free to Start, Pro $4.99/month or $39/year", "url": "https://epubtoaudiobook.online/pricing/", "description": "EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro with no character cap $4.99/month or $39/year.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Pro ($4.99/month or $39/year) today removes the character cap, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud generation, more languages, a pronunciation dictionary, batch queue and (yearly) priority queue. Free keeps its 150,000-character allowance."}}, {"@type": "Question", "name": "Will the free version get capped later?", "acceptedAnswer": {"@type": "Answer", "text": "The Free plan keeps its 150,000-character per-conversion allowance; Pro is the whole-book option."}}, {"@type": "Question", "name": "How do I cancel Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Email hello@epubtoaudiobook.online with subject Cancel Pro at least 24 hours before renewal. Pro auto-renews until cancelled and access continues to the end of the paid period."}}, {"@type": "Question", "name": "Do you offer refunds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 14-day full refund on Pro: email hello@epubtoaudiobook.online. The free version needs no payment at all."}}]}</script>
 </head><body>
 <header><div class="wrap nav">
 <a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
-<span class="badge">Free · no sign-in</span>
+<span class="badge" id="plan-badge">Free · no sign-in</span>
 <nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav><span id="auth-slot"></span>
 </div></header>
 <main class="wrap">
 <h1>Pricing</h1>
-<p class="lede">Start free. Pro removes the cap: whole books in one click, cloud speed, all voices and batch conversion.</p>
+<p class="lede">Start free. Pro removes the cap and unlocks all 8 voices; cloud and batch conversion are coming soon (planned).</p>
 
 <section class="tool" id="tool">
   <div class="drop" id="drop">
     <p style="font-size:19px;color:var(--ink)"><strong>Drop your book here</strong></p>
-    <p>EPUB, PDF or TXT · start free, no sign-in · Pro converts whole books in the cloud</p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro removes the character cap</p>
     <button class="btn" id="browse" type="button">Choose file</button>
     <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
     <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
@@ -48,44 +48,45 @@
     <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
   </div>
   <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
-  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap and converts whole books in the cloud.</p>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
 </section>
-<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 8 natural voices</span><span>✓ Pro: whole book in one click</span></div>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
 <script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
 
 
 <div class="price-grid">
-<div class="price"><h3>Free</h3><div class="amt">$0</div><p class="small">start listening today</p>
+<div class="price"><h3>Free</h3><div class="amt">$0 USD</div><p class="small">start listening today</p>
 <ul><li>Up to 150,000 characters per conversion</li><li>Standard generation speed</li><li>4 core voices, speed control</li><li>One book at a time, chapter by chapter</li><li>Chapter WAV + basic M4B export</li><li>Personal use</li></ul>
 <a class="btn" href="#tool">Start converting</a></div>
-<div class="price"><h3>Pro Monthly</h3><div class="amt">$4.99<span class="small">/month</span></div><p class="small">whole books, without the wait</p>
-<ul><li>Everything in Free, without the character cap</li><li>Cloud fast lane — whole book in one click</li><li>All voices &amp; more languages</li><li>Batch-convert a whole library</li><li>Pronunciation dictionary &amp; chapter editor</li><li>M4B mastering: cover, metadata, chapters</li><li>Project history &amp; commercial use</li></ul>
+<div class="price"><h3>Pro Monthly</h3><div class="amt">$4.99 USD per month</div><p class="small">whole books, no character cap</p>
+<ul><li>Everything in Free, without the character cap</li><li>All 8 voices unlocked</li><li>Chapter WAV + M4B export</li><li>Commercial use included</li><li>Coming soon (planned): cloud whole-book conversion</li><li>Coming soon (planned): batch library conversion, more languages</li><li>Coming soon (planned): pronunciation dictionary, project history, M4B mastering</li></ul>
 <button class="btn" data-buy="monthly">Upgrade to Pro</button></div>
-<div class="price best"><span class="tag">Best value</span><h3>Pro Yearly</h3><div class="amt">$39<span class="small">/year</span></div><p class="small">about $3.25/month · two months free</p>
-<ul><li>Everything in Pro Monthly</li><li>Priority cloud queue</li><li>Early access to new voices</li><li>Best price for weekly converters</li></ul>
+<div class="price best"><span class="tag">Best value</span><h3>Pro Yearly</h3><div class="amt">$39 USD per year</div><p class="small">about $3.25/month · two months free</p>
+<ul><li>Everything in Pro Monthly</li><li>Coming soon (planned): priority cloud queue</li><li>Coming soon (planned): early access to new voices</li><li>Best price for weekly converters</li></ul>
 <button class="btn" data-buy="yearly">Upgrade to Pro Yearly</button></div>
 </div>
-<p class="small" data-pay-note>Secure checkout by Waffo. Cancel anytime; access continues to period end. 14-day full refund.</p>
+<p data-pay-note><strong>Subscription terms:</strong> Pro Monthly costs $4.99 USD per month and Pro Yearly costs $39 USD per year. Your subscription auto-renews at the same price at the end of each billing period until you cancel. To cancel, email <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--> with subject "Cancel Pro" at least 24 hours before renewal; access continues to the end of the paid period and no further charge is made. 14-day full refund. Secure checkout by Waffo.</p>
+<p><strong>Questions or support?</strong> Contact us at <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--> — we reply by email.</p>
 <h2>Compare plans</h2>
 <table><tr><th></th><th>Free</th><th>Pro</th></tr>
 <tr><td>Characters per conversion</td><td>150,000</td><td>No cap — whole books</td></tr>
-<tr><td>Speed</td><td>Standard</td><td>Cloud fast lane (yearly: priority)</td></tr>
-<tr><td>Voices</td><td>4 core voices</td><td>All voices + more languages</td></tr>
-<tr><td>Batch library conversion</td><td>—</td><td>✓</td></tr>
-<tr><td>Pronunciation dictionary &amp; chapter editor</td><td>—</td><td>✓</td></tr>
-<tr><td>Export</td><td>Chapter WAV + basic M4B</td><td>M4B mastering with cover &amp; metadata</td></tr>
-<tr><td>Project history</td><td>—</td><td>✓</td></tr>
+<tr><td>Speed</td><td>Standard</td><td>Standard (cloud fast lane coming soon; yearly priority queue planned)</td></tr>
+<tr><td>Voices</td><td>4 core voices</td><td>All 8 voices (more languages coming soon)</td></tr>
+<tr><td>Batch library conversion</td><td>—</td><td>Coming soon (planned)</td></tr>
+<tr><td>Pronunciation dictionary &amp; chapter editor</td><td>—</td><td>Coming soon (planned)</td></tr>
+<tr><td>Export</td><td>Chapter WAV + M4B</td><td>Chapter WAV + M4B (mastering with cover &amp; metadata coming soon)</td></tr>
+<tr><td>Project history</td><td>—</td><td>Coming soon (planned)</td></tr>
 <tr><td>Use</td><td>Personal</td><td>Commercial use included</td></tr></table>
 
 <h2>Which plan fits you?</h2>
-<p>Free is built for articles, papers and trying a book's first chapters. Pro is built for finishing books: no character cap, cloud fast lane, batch library conversion, pronunciation dictionary, project history and mastered M4B. Yearly adds the priority queue and two months free.</p>
+<p>Free is built for articles, papers and trying a book's first chapters. Pro is built for finishing books: no character cap, all 8 voices and commercial use today. Planned (coming soon): cloud fast lane, batch library conversion, pronunciation dictionary, project history, M4B mastering and (yearly) priority queue. Yearly is two months free versus monthly.</p>
 
-<h2>Frequently asked questions</h2><details><summary>What does Pro add?</summary><p>Pro ($4.99/month or $39/year) adds the cloud fast lane: faster cloud generation, more voices and languages, a pronunciation dictionary and batch queue. Yearly adds priority queue. Free keeps its 150,000-character allowance.</p></details><details><summary>Will the free version get capped later?</summary><p>The Free plan keeps its 150,000-character per-conversion allowance; Pro is the whole-book option.</p></details><details><summary>How do I cancel Pro?</summary><p>Email hello@epubtoaudiobook.online with subject Cancel Pro at least 24 hours before renewal. Pro auto-renews until cancelled and access continues to the end of the paid period.</p></details><details><summary>Do you offer refunds?</summary><p>Yes — 14-day full refund on Pro: email hello@epubtoaudiobook.online. The free version needs no payment at all.</p></details>
+<h2>Frequently asked questions</h2><details><summary>What does Pro add?</summary><p>Pro ($4.99/month or $39/year) today removes the character cap, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud generation, more languages, a pronunciation dictionary, batch queue and (yearly) priority queue. Free keeps its 150,000-character allowance.</p></details><details><summary>Will the free version get capped later?</summary><p>The Free plan keeps its 150,000-character per-conversion allowance; Pro is the whole-book option.</p></details><details><summary>How do I cancel Pro?</summary><p>Email hello@epubtoaudiobook.online with subject Cancel Pro at least 24 hours before renewal. Pro auto-renews until cancelled and access continues to the end of the paid period.</p></details><details><summary>Do you offer refunds?</summary><p>Yes — 14-day full refund on Pro: email hello@epubtoaudiobook.online. The free version needs no payment at all.</p></details>
 </main>
 <footer><div class="wrap cols">
 <div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
 <div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
-<div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
+<div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
 </div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
 <script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
 </body></html>

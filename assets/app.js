@@ -236,7 +236,7 @@
     const checked = [...listEl.querySelectorAll('input[type=checkbox]:checked')].map((c) => +c.dataset.i);
     if (!checked.length) { status("Load a book and select at least one chapter first.", true); return; }
     const totalChars = checked.reduce((n,i)=>n+book.chapters[i].text.length,0);
-    if (!isPro && totalChars > FREE_CHAR_LIMIT) { status("Free plan converts up to 150,000 characters at a time (you selected " + totalChars.toLocaleString() + "). Uncheck some chapters to convert in batches, or upgrade to Pro for whole-book one-click conversion: /pricing/", true); return; }
+    if (!isPro && totalChars > FREE_CHAR_LIMIT) { status("Free plan converts up to 150,000 characters at a time (you selected " + totalChars.toLocaleString() + "). Uncheck some chapters to convert in batches, or upgrade to Pro to remove the cap: /pricing/", true); return; }
     genBtn.disabled = true; prog.style.display = "block";
     const voice = $("#voice").value, speed = parseFloat($("#speed").value);
     try {
@@ -253,7 +253,7 @@
         render();
       }
       bar.style.width = "100%";
-      status("Done — play or download each chapter WAV, or export one M4B with chapter markers." + (isPro ? "" : " Pro converts the whole book in one click."));
+      status("Done — play or download each chapter WAV, or export one M4B with chapter markers." + (isPro ? "" : " Pro removes the character cap."));
     } catch (e) {
       status("Generation stopped: " + e.message + " Finished chapters above are kept — press Generate to retry the rest.", true);
     } finally { genBtn.disabled = false; }
