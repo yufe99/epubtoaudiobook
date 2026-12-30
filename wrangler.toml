@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Waffo dual mode test->prod after test checkout + audit approval.
-# Canonical: Free unlimited local; Pro $4.99/mo, $39/yr cloud fast lane.
+# Canonical: Free 150k chars; Pro $4.99/mo, $39/yr no cap + all voices (cloud planned).
 WAFFO_ENVIRONMENT = "test"
 WAFFO_MERCHANT_ID = "MER_1FmIzFuGH5GGo16tUZn9sS"
 # Fill after OAuth client + Waffo store creation (AUTH-PAYMENTS.md):
