@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to Audio — Convert PDF Documents to Audio Files</title>
+<meta name="description" content="Convert a PDF to audio files: chapter WAV downloads or one M4B, natural voices, on-device conversion. Start free; Pro removes the character cap.">
+<link rel="canonical" href="https://epubtoaudiobook.online/pdf-to-audio/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="PDF to Audio — Convert PDF Documents to Audio Files">
+<meta property="og:description" content="Convert a PDF to audio files: chapter WAV downloads or one M4B, natural voices, on-device conversion. Start free; Pro removes the character cap.">
+<meta property="og:url" content="https://epubtoaudiobook.online/pdf-to-audio/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to Audio \u2014 Convert PDF Documents to Audio Files", "url": "https://epubtoaudiobook.online/pdf-to-audio/", "description": "Convert a PDF to audio files: chapter WAV downloads or one M4B, natural voices, on-device conversion. Start free; Pro removes the character cap.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What audio files do I get from a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "A WAV file per section, downloadable as each finishes, plus an optional single M4B with chapter markers for audiobook apps."}}, {"@type": "Question", "name": "Why did my PDF produce no audio?", "acceptedAnswer": {"@type": "Answer", "text": "It is almost certainly a scanned-image PDF with no text layer. Run OCR first, then convert the OCR'd PDF here."}}, {"@type": "Question", "name": "Are headers and page numbers read aloud?", "acceptedAnswer": {"@type": "Answer", "text": "Bare page numbers are removed automatically. Repeated running headers can occasionally slip through; they are short and easy to tune out at speed."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free converts up to 150,000 characters per conversion. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge" id="plan-badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></nav><span id="auth-slot"></span>
+</div></header>
+<main class="wrap">
+<h1>PDF to Audio</h1>
+<p class="lede">Reports, papers and course packs, as audio files you can play anywhere. Extract the text, split it into sections, and download WAV chapters or a single M4B.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your PDF here</strong></p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro removes the character cap</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
+</section>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<h2>Audio files from a document, not a book</h2>
+<p>Not every PDF wants to be an “audiobook”. A 40-page report wants to be three audio files you finish on a train; a paper wants to be one track you replay before a meeting. This page uses the same engine as <a href="/pdf-to-audiobook/">PDF to audiobook</a> but framed around the files: sections become tracks, each track downloads as a WAV the moment it finishes, and the M4B bundle is there when you want the whole document as one chaptered file.</p>
+<h2>Making PDF audio that does not fight you</h2>
+<div class="grid">
+<div class="card"><h3>Check the text layer</h3><p>If you can select a sentence in your PDF reader, it converts. Scanned-image PDFs need OCR first — your scanner app probably already offers it.</p></div>
+<div class="card"><h3>Uncheck the furniture</h3><p>Appendices, reference lists and tables narrate badly. Uncheck those sections before generating and spend the time on prose.</p></div>
+<div class="card"><h3>Speed is a feature</h3><p>Documents tolerate 1.15–1.3× far better than novels. Generate at 1.0× and speed up in your player, so the file stays flexible.</p></div>
+</div>
+<p>Two-column academic layouts are rebuilt line by line from glyph positions, bare page numbers are dropped, and hyphenated words are rejoined. Dense equations will still sound like equations — no converter fixes notation, and anyone promising otherwise is selling something.</p>
+
+<h2>Frequently asked questions</h2><details><summary>What audio files do I get from a PDF?</summary><p>A WAV file per section, downloadable as each finishes, plus an optional single M4B with chapter markers for audiobook apps.</p></details><details><summary>Why did my PDF produce no audio?</summary><p>It is almost certainly a scanned-image PDF with no text layer. Run OCR first, then convert the OCR'd PDF here.</p></details><details><summary>Are headers and page numbers read aloud?</summary><p>Bare page numbers are removed automatically. Repeated running headers can occasionally slip through; they are short and easy to tune out at speed.</p></details><details><summary>What does it cost?</summary><p>Free converts up to 150,000 characters per conversion. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
+</body></html>
