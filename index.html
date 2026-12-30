@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Audiobook Generator — Free, Whole Books, No Upload</title>
+<meta name="description" content="Turn an EPUB, PDF or text file into a full AI audiobook free in your browser. No upload, no character cap, chapter WAV and M4B export.">
+<link rel="canonical" href="https://epubtoaudiobook.online/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="AI Audiobook Generator — Free, Whole Books, No Upload">
+<meta property="og:description" content="Turn an EPUB, PDF or text file into a full AI audiobook free in your browser. No upload, no character cap, chapter WAV and M4B export.">
+<meta property="og:url" content="https://epubtoaudiobook.online/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Audiobook Generator \u2014 Free, Whole Books, No Upload", "url": "https://epubtoaudiobook.online/", "description": "Turn an EPUB, PDF or text file into a full AI audiobook free in your browser. No upload, no character cap, chapter WAV and M4B export.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the AI audiobook generator really free for a whole book?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Speech is synthesized on your device with the open-weight Kokoro-82M model, so there is no per-character cost to pass on. There is no cap on book length; long books simply take longer, and finished chapters can be downloaded while the rest generate."}}, {"@type": "Question", "name": "Does my book get uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing and narration happen in your browser tab. The only download is the voice model itself (about 90 MB, once, then cached)."}}, {"@type": "Question", "name": "What audio format do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Each chapter downloads as a WAV file, and you can export the whole book as a single M4B with chapter markers that Apple Books, VLC and most audiobook players understand."}}, {"@type": "Question", "name": "Can I convert a Kindle book?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you have a DRM-free EPUB of it. We do not remove DRM, and Kindle AZW/KFX files are not supported. Public-domain books from Project Gutenberg work perfectly."}}, {"@type": "Question", "name": "How long does a novel take?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 850 characters become one minute of audio. On a modern laptop generation is around real-time or faster after the one-time model download, so expect a 10-hour novel to take a few hours \u2014 start it, download early chapters, and listen while the rest finish."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav>
+</div></header>
+<main class="wrap">
+<h1>AI Audiobook Generator</h1>
+<p class="lede">Drop in a book you own and listen to it. The voice runs entirely in your browser, so whole novels convert free — no upload, no credits, no account.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your book here</strong></p>
+    <p>EPUB, PDF or TXT · processed 100% in your browser · no upload, no sign-in</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook — free</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free forever in your browser. First generation downloads the ~90 MB voice model once, then it is cached.</p>
+</section>
+<div class="trust"><span>✓ No upload — files stay on your device</span><span>✓ Whole books, no character cap</span><span>✓ Chapter WAV + M4B export</span><span>✓ No account needed</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<h2>Why a browser voice changes the math</h2>
+<p>Cloud audiobook services charge by the character because every minute of speech costs them GPU time — which is why free tiers stop at a chapter or two. This site runs <strong>Kokoro-82M</strong>, an open-weight voice model, on your own device instead. Your computer does the work, so there is nothing to meter: a 300-page novel costs the same as a short story, namely nothing. The trade-off is speed — generation runs at roughly real time or faster on a modern laptop, chapter by chapter, and you can download each chapter as soon as it finishes.</p>
+<div class="grid">
+<div class="card"><h3>Private by construction</h3><p>Your EPUB or PDF is parsed and narrated locally. The file never leaves your device, so manuscripts, course readers and personal documents stay personal.</p></div>
+<div class="card"><h3>Real chapters, real files</h3><p>Chapters are detected from the book structure, renamed if you like, then exported as individual WAV files or one M4B with chapter markers for Apple Books and VLC.</p></div>
+<div class="card"><h3>Eight natural voices</h3><p>American and British voices, male and female, with speed control. Preview with the sample chapter before committing to a whole book.</p></div>
+</div>
+<h2>Which format should you start from?</h2>
+<table><tr><th>Source</th><th>Best for</th><th>Watch out for</th></tr>
+<tr><td><a href="/epub-to-audiobook/">EPUB</a></td><td>Novels and ebooks — cleanest chapters</td><td>Must be DRM-free</td></tr>
+<tr><td><a href="/pdf-to-audiobook/">PDF</a></td><td>Reports, papers, course packs</td><td>Scanned PDFs need OCR first</td></tr>
+<tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr></table>
+<h2>Pricing</h2>
+<div class="price-grid">
+<div class="price"><h3>Free</h3><div class="amt">$0</div><p class="small">forever, in your browser</p>
+<ul><li>Unlimited whole books (EPUB / PDF / TXT)</li><li>8 Kokoro voices, speed control</li><li>Chapter WAV downloads</li><li>M4B export with chapter markers</li><li>No upload, no account</li></ul>
+<a class="btn" href="#tool">Start converting</a></div>
+<div class="price"><h3>Pro Monthly</h3><div class="amt">$4.99<span class="small">/month</span></div><p class="small">cloud fast lane — opening soon</p>
+<ul><li>Everything in Free</li><li>Cloud generation, much faster than your device</li><li>More voices &amp; languages</li><li>Pronunciation dictionary &amp; chapter editor</li><li>Batch-convert a whole library</li></ul>
+<a class="btn ghost" href="mailto:hello@epubtoaudiobook.online?subject=Pro%20waitlist">Join the waitlist</a></div>
+<div class="price best"><span class="tag">Best value</span><h3>Pro Yearly</h3><div class="amt">$39<span class="small">/year</span></div><p class="small">about $3.25/month — opening soon</p>
+<ul><li>Everything in Pro Monthly</li><li>Two months free vs monthly</li><li>Priority cloud queue</li><li>Early access to new voices</li></ul>
+<a class="btn ghost" href="mailto:hello@epubtoaudiobook.online?subject=Pro%20waitlist">Join the waitlist</a></div>
+</div>
+<p class="small">Pro checkout is not open yet — the free browser version above is fully working today, with no character cap. Email <a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a> to join the waitlist and we will tell you when cloud generation launches.</p>
+
+<h2>Frequently asked questions</h2><details><summary>Is the AI audiobook generator really free for a whole book?</summary><p>Yes. Speech is synthesized on your device with the open-weight Kokoro-82M model, so there is no per-character cost to pass on. There is no cap on book length; long books simply take longer, and finished chapters can be downloaded while the rest generate.</p></details><details><summary>Does my book get uploaded to a server?</summary><p>No. Parsing and narration happen in your browser tab. The only download is the voice model itself (about 90 MB, once, then cached).</p></details><details><summary>What audio format do I get?</summary><p>Each chapter downloads as a WAV file, and you can export the whole book as a single M4B with chapter markers that Apple Books, VLC and most audiobook players understand.</p></details><details><summary>Can I convert a Kindle book?</summary><p>Only if you have a DRM-free EPUB of it. We do not remove DRM, and Kindle AZW/KFX files are not supported. Public-domain books from Project Gutenberg work perfectly.</p></details><details><summary>How long does a novel take?</summary><p>Roughly 850 characters become one minute of audio. On a modern laptop generation is around real-time or faster after the one-time model download, so expect a 10-hour novel to take a few hours — start it, download early chapters, and listen while the rest finish.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks,<br>privately, in your browser.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script>
+</body></html>
