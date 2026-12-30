@@ -112,6 +112,73 @@ jobs:
             ~/.cache/ms-playwright
           key: ${{ steps.qa-cache.outputs.cache-primary-key }}
 
+  verify-pages-output:
+    name: Verify Pages output root
+    runs-on: ${{ vars.SHIPSITE_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Verify Pages output root contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPO="$GITHUB_WORKSPACE/repo"
+          TOML="$REPO/wrangler.toml"
+          if [ ! -f "$TOML" ]; then
+            echo "::error::wrangler.toml not found in repository checkout"
+            exit 1
+          fi
+          OUTPUT_DIR="$(sed -n 's/^[[:space:]]*pages_build_output_dir[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$TOML" | head -n1 | tr -d '[:space:]')"
+          if [ -z "$OUTPUT_DIR" ]; then
+            echo "::error::pages_build_output_dir not found in wrangler.toml"
+            exit 1
+          fi
+          OUT="$REPO/$OUTPUT_DIR"
+          if [ ! -d "$OUT" ]; then
+            echo "::error::Pages output root '$OUTPUT_DIR' does not exist under the repository"
+            exit 1
+          fi
+          files=(
+            index.html
+            _headers
+            robots.txt
+            sitemap.xml
+            assets/style.css
+            assets/app.js
+            "functions/api/[[path]].js"
+            "functions/_lib/api.js"
+          )
+          dirs=(
+            pricing
+            privacy
+            terms
+            account
+            epub-to-audiobook
+            pdf-to-audiobook
+            text-to-audiobook
+            audiobook-maker
+            ai-audiobook-generator
+            epub-to-audio
+          )
+          missing=""
+          for entry in "${files[@]}"; do
+            if [ ! -f "$OUT/$entry" ]; then
+              missing="$missing $entry"
+            fi
+          done
+          for entry in "${dirs[@]}"; do
+            if [ ! -d "$OUT/$entry" ]; then
+              missing="$missing $entry"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Pages output root '$OUTPUT_DIR' is missing:$missing"
+            exit 1
+          fi
+          echo "Pages output root '$OUTPUT_DIR' verified: all expected entrypoints present."
+
   # ShipSite's engineer works on this site the way a developer would: it needs
   # a checkout it can install packages in, build, and open in a browser. This
   # job is that working copy: a checkout of this repository with the version
