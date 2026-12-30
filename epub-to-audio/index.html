@@ -2,15 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EPUB to Audio — Convert Ebooks to Audio Files</title>
-<meta name="description" content="Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro converts whole books in one click.">
+<meta name="description" content="Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro removes the character cap.">
 <link rel="canonical" href="https://epubtoaudiobook.online/epub-to-audio/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="EPUB to Audio — Convert Ebooks to Audio Files">
-<meta property="og:description" content="Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro converts whole books in one click.">
+<meta property="og:description" content="Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro removes the character cap.">
 <meta property="og:url" content="https://epubtoaudiobook.online/epub-to-audio/"><meta property="og:type" content="website">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EPUB to Audio \u2014 Convert Ebooks to Audio Files", "url": "https://epubtoaudiobook.online/epub-to-audio/", "description": "Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro converts whole books in one click.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I get MP3 files?", "acceptedAnswer": {"@type": "Answer", "text": "You get lossless chapter WAVs and an M4B (AAC) bundle. WAV converts to MP3 in any audio tool, and M4B is the native audiobook format \u2014 both beat MP3 for this job."}}, {"@type": "Question", "name": "How big are the files?", "acceptedAnswer": {"@type": "Answer", "text": "WAV runs about 2.9 MB per minute. The M4B at 64 kbps is roughly 0.5 MB per minute \u2014 a 10-hour book is about 300 MB."}}, {"@type": "Question", "name": "Can I convert only part of a book?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 uncheck chapters you don't want before generating. Only checked chapters are narrated."}}, {"@type": "Question", "name": "Does conversion work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Free conversion is heavy for mobile CPUs; a laptop is recommended. Pro cloud conversion works from any device."}}, {"@type": "Question", "name": "Is the audio mine to keep?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 keep, copy and back up the audio you generate from your book."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EPUB to Audio \u2014 Convert Ebooks to Audio Files", "url": "https://epubtoaudiobook.online/epub-to-audio/", "description": "Convert EPUB to audio files: chapter WAV downloads or one M4B. Start free; Pro removes the character cap.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I get MP3 files?", "acceptedAnswer": {"@type": "Answer", "text": "You get lossless chapter WAVs and an M4B (AAC) bundle. WAV converts to MP3 in any audio tool, and M4B is the native audiobook format \u2014 both beat MP3 for this job."}}, {"@type": "Question", "name": "How big are the files?", "acceptedAnswer": {"@type": "Answer", "text": "WAV runs about 2.9 MB per minute. The M4B at 64 kbps is roughly 0.5 MB per minute \u2014 a 10-hour book is about 300 MB."}}, {"@type": "Question", "name": "Can I convert only part of a book?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 uncheck chapters you don't want before generating. Only checked chapters are narrated."}}, {"@type": "Question", "name": "Does conversion work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Conversion is heavy for mobile CPUs; a laptop is recommended. Planned Pro cloud conversion will work from any device when it launches."}}, {"@type": "Question", "name": "Is the audio mine to keep?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 keep, copy and back up the audio you generate from your book."}}]}</script>
 </head><body>
 <header><div class="wrap nav">
 <a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
@@ -24,7 +24,7 @@
 <section class="tool" id="tool">
   <div class="drop" id="drop">
     <p style="font-size:19px;color:var(--ink)"><strong>Drop your EPUB here</strong></p>
-    <p>EPUB, PDF or TXT · start free, no sign-in · Pro converts whole books in the cloud</p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro removes the character cap</p>
     <button class="btn" id="browse" type="button">Choose file</button>
     <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
     <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
@@ -48,9 +48,9 @@
     <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
   </div>
   <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
-  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap and converts whole books in the cloud.</p>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
 </section>
-<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · more with Pro</span><span>✓ Pro: whole book in one click</span></div>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
 <script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
 
 
@@ -60,17 +60,17 @@
 <div class="grid">
 <div class="card"><h3>Drop the EPUB</h3><p>Chapters are read from the book's spine; cover and contents pages are skipped.</p></div>
 <div class="card"><h3>Pick a voice</h3><p>Natural voices with speed control. The sample chapter takes seconds to preview.</p></div>
-<div class="card"><h3>Generate</h3><p>Chapters generate one by one on Free, or all at once with Pro.</p></div>
+<div class="card"><h3>Generate</h3><p>Chapters generate one by one; Pro removes the character cap.</p></div>
 <div class="card"><h3>Export</h3><p>Keep WAV masters, or bundle an M4B with markers for your phone.</p></div>
 </div>
 <p>Want the full audiobook treatment — casting advice, author notes, store formats? See the <a href="/audiobook-maker/">audiobook maker</a> page, or start from <a href="/pdf-to-audiobook/">PDF</a> if that's your source format.</p>
 
-<h2>Frequently asked questions</h2><details><summary>Do I get MP3 files?</summary><p>You get lossless chapter WAVs and an M4B (AAC) bundle. WAV converts to MP3 in any audio tool, and M4B is the native audiobook format — both beat MP3 for this job.</p></details><details><summary>How big are the files?</summary><p>WAV runs about 2.9 MB per minute. The M4B at 64 kbps is roughly 0.5 MB per minute — a 10-hour book is about 300 MB.</p></details><details><summary>Can I convert only part of a book?</summary><p>Yes — uncheck chapters you don't want before generating. Only checked chapters are narrated.</p></details><details><summary>Does conversion work on a phone?</summary><p>Free conversion is heavy for mobile CPUs; a laptop is recommended. Pro cloud conversion works from any device.</p></details><details><summary>Is the audio mine to keep?</summary><p>Yes — keep, copy and back up the audio you generate from your book.</p></details>
+<h2>Frequently asked questions</h2><details><summary>Do I get MP3 files?</summary><p>You get lossless chapter WAVs and an M4B (AAC) bundle. WAV converts to MP3 in any audio tool, and M4B is the native audiobook format — both beat MP3 for this job.</p></details><details><summary>How big are the files?</summary><p>WAV runs about 2.9 MB per minute. The M4B at 64 kbps is roughly 0.5 MB per minute — a 10-hour book is about 300 MB.</p></details><details><summary>Can I convert only part of a book?</summary><p>Yes — uncheck chapters you don't want before generating. Only checked chapters are narrated.</p></details><details><summary>Does conversion work on a phone?</summary><p>Conversion is heavy for mobile CPUs; a laptop is recommended. Planned Pro cloud conversion will work from any device when it launches.</p></details><details><summary>Is the audio mine to keep?</summary><p>Yes — keep, copy and back up the audio you generate from your book.</p></details>
 </main>
 <footer><div class="wrap cols">
 <div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
 <div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
-<div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
+<div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
 </div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
 <script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
 </body></html>
