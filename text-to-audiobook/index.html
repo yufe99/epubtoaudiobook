@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Text to Audiobook — Paste Text, Get Chaptered Audio Free</title>
-<meta name="description" content="Paste any text and turn it into a chaptered audiobook free in your browser. Automatic chapter splitting, 8 voices, WAV and M4B download.">
+<title>Text to Audiobook — Paste Text, Get Chaptered Audio</title>
+<meta name="description" content="Paste any text and turn it into a chaptered audiobook. Automatic chapter splitting, natural voices, WAV and M4B download. Start free.">
 <link rel="canonical" href="https://epubtoaudiobook.online/text-to-audiobook/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Text to Audiobook — Paste Text, Get Chaptered Audio Free">
-<meta property="og:description" content="Paste any text and turn it into a chaptered audiobook free in your browser. Automatic chapter splitting, 8 voices, WAV and M4B download.">
+<meta property="og:title" content="Text to Audiobook — Paste Text, Get Chaptered Audio">
+<meta property="og:description" content="Paste any text and turn it into a chaptered audiobook. Automatic chapter splitting, natural voices, WAV and M4B download. Start free.">
 <meta property="og:url" content="https://epubtoaudiobook.online/text-to-audiobook/"><meta property="og:type" content="website">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text to Audiobook \u2014 Paste Text, Get Chaptered Audio Free", "url": "https://epubtoaudiobook.online/text-to-audiobook/", "description": "Paste any text and turn it into a chaptered audiobook free in your browser. Automatic chapter splitting, 8 voices, WAV and M4B download.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much text can I paste?", "acceptedAnswer": {"@type": "Answer", "text": "As much as your browser tab can hold \u2014 whole novels paste fine. Generation time, not a character cap, is the limit."}}, {"@type": "Question", "name": "How do I control chapter breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Put \u201cChapter 1\u201d, \u201cChapter 2\u201d (etc.) on their own lines. Those lines become chapter titles and are read aloud at the start of each track."}}, {"@type": "Question", "name": "Can I upload a .txt or .md file instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 drop it on the box above. Markdown files work; formatting symbols are mostly ignored by the voice."}}, {"@type": "Question", "name": "Does pasted text leave my device?", "acceptedAnswer": {"@type": "Answer", "text": "No. Like file conversion, narration runs locally in your browser."}}, {"@type": "Question", "name": "What if the voice mispronounces names?", "acceptedAnswer": {"@type": "Answer", "text": "Respell the name phonetically in the pasted text (for example \u201cHermione\u201d \u2192 \u201cHer-my-oh-nee\u201d). The Pro pronunciation dictionary will handle this properly when it launches."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text to Audiobook \u2014 Paste Text, Get Chaptered Audio", "url": "https://epubtoaudiobook.online/text-to-audiobook/", "description": "Paste any text and turn it into a chaptered audiobook. Automatic chapter splitting, natural voices, WAV and M4B download. Start free.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much text can I paste?", "acceptedAnswer": {"@type": "Answer", "text": "The Free plan converts up to 150,000 characters at a time. Pro removes the cap for whole books."}}, {"@type": "Question", "name": "How do I control chapter breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Put \u201cChapter 1\u201d, \u201cChapter 2\u201d (etc.) on their own lines. Those lines become chapter titles and are read aloud at the start of each track."}}, {"@type": "Question", "name": "Can I upload a .txt or .md file instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 drop it on the box above. Markdown files work; formatting symbols are mostly ignored by the voice."}}, {"@type": "Question", "name": "Does pasted text leave my device?", "acceptedAnswer": {"@type": "Answer", "text": "Free conversion happens on your device; Pro cloud conversion uploads only the text needed to generate your audiobook."}}, {"@type": "Question", "name": "What if the voice mispronounces names?", "acceptedAnswer": {"@type": "Answer", "text": "Respell the name phonetically in the pasted text (for example \u201cHermione\u201d \u2192 \u201cHer-my-oh-nee\u201d). The Pro pronunciation dictionary will handle this properly when it launches."}}]}</script>
 </head><body>
 <header><div class="wrap nav">
 <a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
 <span class="badge">Free · no sign-in</span>
-<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav><span id="auth-slot"></span>
 </div></header>
 <main class="wrap">
 <h1>Text to Audiobook</h1>
@@ -24,7 +24,7 @@
 <section class="tool" id="tool">
   <div class="drop" id="drop">
     <p style="font-size:19px;color:var(--ink)"><strong>Drop your text file here</strong></p>
-    <p>EPUB, PDF or TXT · processed 100% in your browser · no upload, no sign-in</p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro converts whole books in the cloud</p>
     <button class="btn" id="browse" type="button">Choose file</button>
     <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
     <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
@@ -44,13 +44,13 @@
     <div id="chapter-list"></div>
   </div>
   <div class="row">
-    <button class="btn" id="generate" type="button">Generate audiobook — free</button>
+    <button class="btn" id="generate" type="button">Generate audiobook</button>
     <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
   </div>
   <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
-  <p class="status" id="status">Free forever in your browser. First generation downloads the ~90 MB voice model once, then it is cached.</p>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap and converts whole books in the cloud.</p>
 </section>
-<div class="trust"><span>✓ No upload — files stay on your device</span><span>✓ Whole books, no character cap</span><span>✓ Chapter WAV + M4B export</span><span>✓ No account needed</span></div>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 8 natural voices</span><span>✓ Pro: whole book in one click</span></div>
 <script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
 
 
@@ -59,18 +59,18 @@
 <h2>What people paste here</h2>
 <div class="grid">
 <div class="card"><h3>Your own drafts</h3><p>Hearing a chapter read aloud exposes repeated words, missing transitions and dialogue that doesn't sound like speech.</p></div>
-<div class="card"><h3>Long articles</h3><p>Copy the article body, paste, generate — a private podcast episode for your commute, with no app or account.</p></div>
+<div class="card"><h3>Long articles</h3><p>Copy the article body, paste, generate — a podcast episode for your commute, with no app needed.</p></div>
 <div class="card"><h3>Study material</h3><p>Lecture notes and revision summaries narrated at 1.15×, replayed until they stick.</p></div>
 </div>
 <h2>Text vs EPUB vs PDF</h2>
 <p>Pasted text gives you total control over what gets read — no front matter, no footnotes, no page furniture. If the source is a whole ebook, <a href="/epub-to-audiobook/">EPUB conversion</a> saves the copy-pasting and keeps real chapter titles. For documents, start from the <a href="/pdf-to-audiobook/">PDF page</a>.</p>
 
-<h2>Frequently asked questions</h2><details><summary>How much text can I paste?</summary><p>As much as your browser tab can hold — whole novels paste fine. Generation time, not a character cap, is the limit.</p></details><details><summary>How do I control chapter breaks?</summary><p>Put “Chapter 1”, “Chapter 2” (etc.) on their own lines. Those lines become chapter titles and are read aloud at the start of each track.</p></details><details><summary>Can I upload a .txt or .md file instead?</summary><p>Yes — drop it on the box above. Markdown files work; formatting symbols are mostly ignored by the voice.</p></details><details><summary>Does pasted text leave my device?</summary><p>No. Like file conversion, narration runs locally in your browser.</p></details><details><summary>What if the voice mispronounces names?</summary><p>Respell the name phonetically in the pasted text (for example “Hermione” → “Her-my-oh-nee”). The Pro pronunciation dictionary will handle this properly when it launches.</p></details>
+<h2>Frequently asked questions</h2><details><summary>How much text can I paste?</summary><p>The Free plan converts up to 150,000 characters at a time. Pro removes the cap for whole books.</p></details><details><summary>How do I control chapter breaks?</summary><p>Put “Chapter 1”, “Chapter 2” (etc.) on their own lines. Those lines become chapter titles and are read aloud at the start of each track.</p></details><details><summary>Can I upload a .txt or .md file instead?</summary><p>Yes — drop it on the box above. Markdown files work; formatting symbols are mostly ignored by the voice.</p></details><details><summary>Does pasted text leave my device?</summary><p>Free conversion happens on your device; Pro cloud conversion uploads only the text needed to generate your audiobook.</p></details><details><summary>What if the voice mispronounces names?</summary><p>Respell the name phonetically in the pasted text (for example “Hermione” → “Her-my-oh-nee”). The Pro pronunciation dictionary will handle this properly when it launches.</p></details>
 </main>
 <footer><div class="wrap cols">
-<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks,<br>privately, in your browser.</p></div>
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
 <div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
 <div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
 </div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
 </body></html>
