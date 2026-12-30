@@ -1,8 +1,20 @@
 # EPUBtoAudiobook — Google login + Waffo payments
 
-Built 2026-12-30, deployed https://epubtoaudiobook.online in honest
-setup state: /api/pay/status environment=test, ready=false,
-keysBound=false, sign_in_ready=false. Code functions/_lib/api.js,
+Built 2026-12-30, deployed https://epubtoaudiobook.online.
+2026-12-30 16:52 CST: WAFFO_TEST_STORE_ID/WAFFO_STORE_ID=
+STO_4686tDBiJ3fyDjFHHSUoUa in wrangler.toml, redeployed
+(bfa7f8bf.epubtoaudiobook.pages.dev), pushed to GitHub.
+Live /api/pay/status: environment=test, keysBound=true,
+sign_in_ready=true, ready=false (admin-setup not yet run).
+admin-setup now deactivates Waffo default $19 product
+(update-status inactive; SDK has no delete) before creating
+$4.99 monthly / $39 yearly + webhook. Webhook credited path
+fixed to actually grant Pro (plan/pro_until/source).
+NEXT (owner signed-in browser): open
+https://epubtoaudiobook.online/api/waffo/admin-setup
+as yufe99@gmail.com, verify ok + deactivated_default_19,
+then pay/status ready=true, test checkout monthly+yearly.
+Code functions/_lib/api.js,
 frontend assets/account.js, KV epubtoaudiobook-kv (AUDIO_KV,
 id in wrangler.toml). SESSION_SECRET set as Pages secret.
 
