@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — Free Forever, Pro $4.99/month or $39/year</title>
+<meta name="description" content="EPUBtoAudiobook pricing: unlimited free browser conversion, Pro cloud fast lane $4.99/month or $39/year opening soon.">
+<link rel="canonical" href="https://epubtoaudiobook.online/pricing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Pricing — Free Forever, Pro $4.99/month or $39/year">
+<meta property="og:description" content="EPUBtoAudiobook pricing: unlimited free browser conversion, Pro cloud fast lane $4.99/month or $39/year opening soon.">
+<meta property="og:url" content="https://epubtoaudiobook.online/pricing/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pricing \u2014 Free Forever, Pro $4.99/month or $39/year", "url": "https://epubtoaudiobook.online/pricing/", "description": "EPUBtoAudiobook pricing: unlimited free browser conversion, Pro cloud fast lane $4.99/month or $39/year opening soon.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does Pro open?", "acceptedAnswer": {"@type": "Answer", "text": "Cloud generation is in development. Join the waitlist by email and we will notify you at launch; founding pricing is $4.99/month or $39/year."}}, {"@type": "Question", "name": "Will the free version get capped later?", "acceptedAnswer": {"@type": "Answer", "text": "No. Local generation has no marginal cost, so the free tier stays unlimited."}}, {"@type": "Question", "name": "How do I cancel Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is not on sale yet, so there is nothing to cancel. When it launches, cancellation will be self-serve from your account page and by email to hello@epubtoaudiobook.online."}}, {"@type": "Question", "name": "Do you offer refunds?", "acceptedAnswer": {"@type": "Answer", "text": "Pro terms will be published before checkout opens. The free version needs no payment at all."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Pricing</h1>
+<p class="lede">The browser version is free forever with no character cap. Pro adds cloud speed and more voices when it opens.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your book here</strong></p>
+    <p>EPUB, PDF or TXT · processed 100% in your browser · no upload, no sign-in</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook — free</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free forever in your browser. First generation downloads the ~90 MB voice model once, then it is cached.</p>
+</section>
+<div class="trust"><span>✓ No upload — files stay on your device</span><span>✓ Whole books, no character cap</span><span>✓ Chapter WAV + M4B export</span><span>✓ No account needed</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<div class="price-grid">
+<div class="price"><h3>Free</h3><div class="amt">$0</div><p class="small">forever, in your browser</p>
+<ul><li>Unlimited whole books (EPUB / PDF / TXT)</li><li>8 Kokoro voices, speed control</li><li>Chapter WAV downloads</li><li>M4B export with chapter markers</li><li>No upload, no account</li></ul>
+<a class="btn" href="#tool">Start converting</a></div>
+<div class="price"><h3>Pro Monthly</h3><div class="amt">$4.99<span class="small">/month</span></div><p class="small">cloud fast lane — opening soon</p>
+<ul><li>Everything in Free</li><li>Cloud generation, much faster than your device</li><li>More voices &amp; languages</li><li>Pronunciation dictionary &amp; chapter editor</li><li>Batch-convert a whole library</li></ul>
+<a class="btn ghost" href="mailto:hello@epubtoaudiobook.online?subject=Pro%20waitlist">Join the waitlist</a></div>
+<div class="price best"><span class="tag">Best value</span><h3>Pro Yearly</h3><div class="amt">$39<span class="small">/year</span></div><p class="small">about $3.25/month — opening soon</p>
+<ul><li>Everything in Pro Monthly</li><li>Two months free vs monthly</li><li>Priority cloud queue</li><li>Early access to new voices</li></ul>
+<a class="btn ghost" href="mailto:hello@epubtoaudiobook.online?subject=Pro%20waitlist">Join the waitlist</a></div>
+</div>
+<p class="small">Pro checkout is not open yet — the free browser version above is fully working today, with no character cap. Email <a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a> to join the waitlist and we will tell you when cloud generation launches.</p>
+
+<h2>Why free can be unlimited</h2>
+<p>Your device runs the voice model, so a whole book costs us nothing to generate. Pro exists for people who would rather rent our GPUs: faster-than-real-time cloud generation, more voices and languages, a pronunciation dictionary, and batch conversion. Until Pro opens, everything on this site — chapters, WAV, M4B — is free.</p>
+
+<h2>Frequently asked questions</h2><details><summary>When does Pro open?</summary><p>Cloud generation is in development. Join the waitlist by email and we will notify you at launch; founding pricing is $4.99/month or $39/year.</p></details><details><summary>Will the free version get capped later?</summary><p>No. Local generation has no marginal cost, so the free tier stays unlimited.</p></details><details><summary>How do I cancel Pro?</summary><p>Pro is not on sale yet, so there is nothing to cancel. When it launches, cancellation will be self-serve from your account page and by email to hello@epubtoaudiobook.online.</p></details><details><summary>Do you offer refunds?</summary><p>Pro terms will be published before checkout opens. The free version needs no payment at all.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks,<br>privately, in your browser.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script>
+</body></html>
