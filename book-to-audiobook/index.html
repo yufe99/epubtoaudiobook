@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book to Audiobook — Turn a Book You Own into Audio</title>
+<meta name="description" content="Turn a book you own into an audiobook from its EPUB, PDF or text edition: real chapters, natural voices, WAV + M4B. Start free; Pro removes the character cap.">
+<link rel="canonical" href="https://epubtoaudiobook.online/book-to-audiobook/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Book to Audiobook — Turn a Book You Own into Audio">
+<meta property="og:description" content="Turn a book you own into an audiobook from its EPUB, PDF or text edition: real chapters, natural voices, WAV + M4B. Start free; Pro removes the character cap.">
+<meta property="og:url" content="https://epubtoaudiobook.online/book-to-audiobook/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Book to Audiobook \u2014 Turn a Book You Own into Audio", "url": "https://epubtoaudiobook.online/book-to-audiobook/", "description": "Turn a book you own into an audiobook from its EPUB, PDF or text edition: real chapters, natural voices, WAV + M4B. Start free; Pro removes the character cap.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert any book I own?", "acceptedAnswer": {"@type": "Answer", "text": "Any book you have as a DRM-free EPUB, PDF or text file. DRM-locked store editions (Kindle AZW/KFX, Apple Books, Kobo DRM) cannot be opened and we do not strip DRM."}}, {"@type": "Question", "name": "Is converting my book legal?", "acceptedAnswer": {"@type": "Answer", "text": "Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio."}}, {"@type": "Question", "name": "How long does a whole book take?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 850 characters become a minute of audio. Free converts up to 150,000 characters at a time, chapter by chapter; Pro removes the cap. Cloud conversion is coming soon (planned)."}}, {"@type": "Question", "name": "Where do I listen?", "acceptedAnswer": {"@type": "Answer", "text": "Export the M4B for Apple Books or VLC with chapter markers, or keep chapter WAVs for any player."}}]}</script>
+</head><body>
+<header><div class="wrap nav">
+<a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
+<span class="badge" id="plan-badge">Free · no sign-in</span>
+<nav><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></nav><span id="auth-slot"></span>
+</div></header>
+<main class="wrap">
+<h1>Book to Audiobook</h1>
+<p class="lede">The book is on your shelf or in your library app; the listening time is in your commute. Convert the edition you own into a chaptered audiobook and take it with you.</p>
+
+<section class="tool" id="tool">
+  <div class="drop" id="drop">
+    <p style="font-size:19px;color:var(--ink)"><strong>Drop your book here</strong></p>
+    <p>EPUB, PDF or TXT · start free, no sign-in · Pro removes the character cap</p>
+    <button class="btn" id="browse" type="button">Choose file</button>
+    <input type="file" id="file" accept=".epub,.pdf,.txt,.md" hidden>
+    <p class="small">or <a href="#" id="paste-toggle" onclick="return false">paste text</a> ·
+    <a href="#" id="sample" onclick="return false">try a sample chapter</a></p>
+  </div>
+  <div id="paste-box" style="display:none;margin-top:14px">
+    <textarea id="paste-text" placeholder="Paste your text here. Start lines with “Chapter 1”, “Chapter 2”… to split chapters automatically."></textarea>
+    <div class="row"><button class="btn small" id="paste-use" type="button">Use this text</button></div>
+  </div>
+  <div class="row">
+    <label>Voice <select id="voice"><option value="af_heart">Heart — warm American female (default)</option><option value="af_bella">Bella — bright American female</option><option value="af_nicole">Nicole — soft American female</option><option value="am_michael">Michael — American male</option><option value="am_fenrir">Fenrir — deep American male</option><option value="bf_emma">Emma — British female</option><option value="bm_george">George — British male</option><option value="bf_isabella">Isabella — British female</option></select></label>
+    <label>Speed <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+    <span id="speed-val">1.00×</span></label>
+  </div>
+  <div class="chapters" id="chapters">
+    <p id="book-meta" class="small"></p>
+    <div id="chapter-list"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="generate" type="button">Generate audiobook</button>
+    <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
+  </div>
+  <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
+</section>
+<div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
+<script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
+
+
+<h2>First: which edition of the book do you have?</h2>
+<table><tr><th>You have</th><th>Route</th><th>Notes</th></tr>
+<tr><td>DRM-free EPUB</td><td><a href="/epub-to-audiobook/">EPUB converter</a></td><td>Cleanest chapters, straight from the book structure</td></tr>
+<tr><td>PDF edition</td><td><a href="/pdf-to-audiobook/">PDF converter</a></td><td>Works well for reports and papers; scanned PDFs need OCR first</td></tr>
+<tr><td>Plain text / manuscript</td><td><a href="/txt-to-audiobook/">TXT converter</a></td><td>Add “Chapter N” lines for clean splitting</td></tr>
+<tr><td>Kindle / Apple Books / Kobo DRM</td><td>Not convertible here</td><td>We do not remove DRM; check if the publisher includes a DRM-free EPUB</td></tr>
+<tr><td>Print only</td><td>Find a digital edition</td><td>Public-domain titles are free on Project Gutenberg and Standard Ebooks</td></tr></table>
+<h2>Listening to a book that was never recorded</h2>
+<p>Most books never get a commercial audiobook: backlist titles, indie releases, textbooks, the novel your friend self-published. AI narration will not match a great human performance, but it is natural, consistent and available tonight — and for finishing a backlog on walks and drives, available beats perfect. Generate a chapter or two on Free, check the voice against the prose, then commit: Pro removes the 150,000-character cap so the whole book converts in one run, with all 8 voices.</p>
+<p>Authors converting their own book for beta readers or an accessibility edition should also read the <a href="/audiobook-maker/">audiobook maker</a> notes on store policies — Audible/ACX restricts AI narration, while direct sales are generally your call with honest labelling.</p>
+
+<h2>Frequently asked questions</h2><details><summary>Can I convert any book I own?</summary><p>Any book you have as a DRM-free EPUB, PDF or text file. DRM-locked store editions (Kindle AZW/KFX, Apple Books, Kobo DRM) cannot be opened and we do not strip DRM.</p></details><details><summary>Is converting my book legal?</summary><p>Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio.</p></details><details><summary>How long does a whole book take?</summary><p>Roughly 850 characters become a minute of audio. Free converts up to 150,000 characters at a time, chapter by chapter; Pro removes the cap. Cloud conversion is coming soon (planned).</p></details><details><summary>Where do I listen?</summary><p>Export the M4B for Apple Books or VLC with chapter markers, or keep chapter WAVs for any player.</p></details>
+</main>
+<footer><div class="wrap cols">
+<div><strong>EPUBtoAudiobook</strong><p class="small">Turn books you own into audiobooks<br>you can listen to anywhere.</p></div>
+<div><strong>Tools</strong><a href="/epub-to-audiobook/">EPUB</a><a href="/ebook-to-audiobook/">Ebook</a><a href="/pdf-to-audiobook/">PDF</a><a href="/text-to-audiobook/">Text</a><a href="/audiobook-maker/">Maker</a><a href="/ai-audiobook-generator/">Generator</a><a href="/epub-to-mp3/">MP3</a><a href="/txt-to-audiobook/">TXT</a><a href="/book-to-audiobook/">Book</a><a href="/pdf-to-audio/">PDF Audio</a><a href="/pricing/">Pricing</a></div>
+<div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
+</div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
+<script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
+</body></html>
