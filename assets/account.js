@@ -18,15 +18,17 @@
    else if(status&&status.sign_in_ready)slot.innerHTML='<a href="/api/auth/google/start?returnTo='+encodeURIComponent(location.pathname)+'">Sign in</a>';
    else slot.innerHTML='<a href="/account/">Account</a>';
   }
+  var badge=document.querySelector("#plan-badge");
+  if(badge){var bu=me&&me.signedIn?(me.user||me):null;badge.textContent=bu?(bu.pro_active?(bu.priority_queue?"Pro Yearly · active":"Pro · active"):"Free plan"):"Free · no sign-in";}
   var box=document.querySelector("#account-box");
   if(box){
    if(!me||!me.signedIn){
     var paid=new URLSearchParams(location.search).get("waffo_success");
-    box.innerHTML=status&&status.sign_in_ready?((paid?'<p><b>Payment received.</b> Sign in with Google using the <b>same email you entered at checkout</b> — Pro is attached to that email.</p>':'<p>Sign in with Google to see your plan and expiry. Paid as guest? Use the checkout email.</p>')+'<p><a class="btn" href="/api/auth/google/start?returnTo=/account/">Sign in with Google</a></p>'):"<p>Google sign-in is being connected. Free local conversion needs no account. Questions: hello@epubtoaudiobook.online</p>";
+    box.innerHTML=status&&status.sign_in_ready?((paid?'<p><b>Payment received.</b> Sign in with Google using the <b>same email you entered at checkout</b> — Pro is attached to that email.</p>':'<p>Sign in with Google to see your plan and expiry. Paid as guest? Use the checkout email.</p>')+'<p><a class="btn" href="/api/auth/google/start?returnTo=/account/">Sign in with Google</a></p>'):"<p>Google sign-in is being connected. Free conversion needs no account. Questions: hello@epubtoaudiobook.online</p>";
    }else{
     var u=me.user||me,until=u.pro_active?new Date(u.pro_until).toLocaleDateString():"";
     box.innerHTML="<p><b>"+(u.name||"")+"</b> "+u.email+"</p><p>Plan: <b>"+u.plan_label+"</b>"+(until?" · until "+until:"")+"</p>"+
-    (u.pro_active?"<p>Cloud fast lane: on · batch queue: on · pronunciation dictionary: on"+(u.priority_queue?" · priority queue: on":"")+"</p><p>Cloud jobs used: "+(u.usage?u.usage.cloud_jobs:0)+"</p>":"<p>Free local conversion is unlimited. <a href='/pricing/'>Upgrade to Pro</a> for the cloud fast lane.</p>")+
+    (u.pro_active?"<p>Cloud fast lane: on · batch queue: on · pronunciation dictionary: on"+(u.priority_queue?" · priority queue: on":"")+"</p><p>Cloud jobs used: "+(u.usage?u.usage.cloud_jobs:0)+"</p>":"<p>Free plan: up to 150,000 characters per conversion, 4 core voices. <a href='/pricing/'>Upgrade to Pro</a> for the cloud fast lane.</p>")+
     (u.pro_active?'<p>Cancel: email <a href="mailto:hello@epubtoaudiobook.online?subject=Cancel%20Pro">hello@epubtoaudiobook.online</a> subject “Cancel Pro”, at least 24 hours before renewal. Access continues to period end.</p>':"")+
     '<p><a href="/api/auth/logout">Sign out</a></p>';
    }
