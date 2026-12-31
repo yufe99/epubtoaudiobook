@@ -19,14 +19,16 @@ frontend assets/account.js, KV epubtoaudiobook-kv (AUDIO_KV,
 id in wrangler.toml). SESSION_SECRET set as Pages secret.
 
 ## Canonical offer
-- Free $0: unlimited local browser conversion (Kokoro), 8 voices,
-  chapter WAV + M4B, no account. NOTE: Shipsite concurrently deployed
-  a variant capping Free at 150,000 chars/conversion + 4 voices —
-  reconcile to ONE canonical offer before Waffo audit (parent task
-  said local free unchanged).
-- Pro Monthly $4.99/mo: cloud fast lane, more voices/languages,
-  batch queue, pronunciation dictionary.
-- Pro Yearly $39/yr best value: everything monthly + priority queue.
+- Free $0: 150,000 characters/conversion, standard speed, 4 core
+  voices, chapter WAV + basic M4B, personal use, no account.
+- Pro Monthly $4.99/mo (current): no character cap, all 8 voices,
+  chapter WAV + M4B, commercial use.
+- Pro Yearly $39/yr best value: everything monthly, two months free.
+- Planned (coming soon, NOT current entitlement): cloud conversion,
+  batch queue, pronunciation dictionary, project history, M4B
+  mastering, more languages, yearly priority queue. Named only in
+  Terms as planned; removed from pricing/marketing/FAQ/account/API
+  2026-12-31 after Waffo return.
 - Guest checkout straight to Waffo; claim by Google sign-in with
   checkout email. Auto-renew; cancel hello@epubtoaudiobook.online
   subject "Cancel Pro" >=24h before renewal; 14-day refund.
