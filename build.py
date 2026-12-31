@@ -8,7 +8,8 @@ NAV = [("EPUB", "/epub-to-audiobook/"), ("Ebook", "/ebook-to-audiobook/"), ("PDF
        ("Text", "/text-to-audiobook/"), ("Maker", "/audiobook-maker/"),
        ("Generator", "/ai-audiobook-generator/"), ("MP3", "/epub-to-mp3/"),
        ("TXT", "/txt-to-audiobook/"), ("Book", "/book-to-audiobook/"),
-       ("PDF Audio", "/pdf-to-audio/"), ("Pricing", "/pricing/")]
+       ("PDF Audio", "/pdf-to-audio/"), ("Cleanup", "/pronunciation-dictionary/"),
+       ("Pricing", "/pricing/")]
 
 VOICES = [("af_heart", "Heart — warm American female (default)"),
           ("af_bella", "Bella — bright American female"),
@@ -59,7 +60,7 @@ def faq_html(faqs):
     items = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in faqs)
     return f"<h2>Frequently asked questions</h2>{items}"
 
-def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplication"):
+def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplication", tool_html=None):
     url = DOMAIN + ("/" if slug == "" else f"/{slug}/")
     nav = "".join(f'<a href="{u}">{n}</a>' for n, u in NAV)
     schema = {
@@ -94,7 +95,7 @@ def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplic
 <main class="wrap">
 <h1>{h1}</h1>
 <p class="lede">{lede}</p>
-{tool_box(accept)}
+{tool_html if tool_html is not None else tool_box(accept)}
 {body}
 {faq_html(faqs)}
 </main>
@@ -467,7 +468,7 @@ urls.append(page("pdf-to-audio", "PDF to Audio — Convert PDF Documents to Audi
 <div class="card"><h3>Uncheck the furniture</h3><p>Appendices, reference lists and tables narrate badly. Uncheck those sections before generating and spend the time on prose.</p></div>
 <div class="card"><h3>Speed is a feature</h3><p>Documents tolerate 1.15–1.3× far better than novels. Generate at 1.0× and speed up in your player, so the file stays flexible.</p></div>
 </div>
-<p>Two-column academic layouts are rebuilt line by line from glyph positions, bare page numbers are dropped, and hyphenated words are rejoined. Dense equations will still sound like equations — no converter fixes notation, and anyone promising otherwise is selling something.</p>
+<p>Two-column academic layouts are rebuilt line by line from glyph positions, bare page numbers are dropped, and hyphenated words are rejoined. For a header-heavy document, preview the stripping first with the <a href="/pronunciation-dictionary/">pronunciation dictionary &amp; PDF cleanup tool</a>, which also respells names the voice would mangle. Dense equations will still sound like equations — no converter fixes notation, and anyone promising otherwise is selling something.</p>
 """,
     [("What audio files do I get from a PDF?",
       "A WAV file per section, downloadable as each finishes, plus an optional single M4B with chapter markers for audiobook apps."),
@@ -477,6 +478,179 @@ urls.append(page("pdf-to-audio", "PDF to Audio — Convert PDF Documents to Audi
       "Bare page numbers are removed automatically. Repeated running headers can occasionally slip through; they are short and easy to tune out at speed."),
      ("What does it cost?",
       "Free converts up to 150,000 characters per conversion. Pro ($4.99/month or $39/year) removes the cap and unlocks all 8 voices.")]))
+
+
+# ---------------- Pronunciation dictionary + PDF cleanup (preview tool) ----------------
+CLEANUP_TOOL = r"""
+<section class="tool" id="tool">
+  <p style="margin-top:0"><strong>Clean a sample before you generate.</strong> Paste text copied from a PDF (or a chapter draft), check what gets stripped, then copy the cleaned text into the <a href="/text-to-audiobook/#tool">main converter</a>. Everything on this page runs in your browser — nothing you paste is uploaded.</p>
+  <label for="clean-input"><strong>1 · Your text</strong> (headers, footers and page numbers included — that is the point)</label>
+  <textarea id="clean-input" rows="12" style="min-height:230px">THE LANTERN KEEPERS
+Saoirse folded the map twice and looked at Hermione. "If the ferry leaves at dawn, we walk to Worcestershire tonight," she said. The sentence was inter-
+rupted by the harbour bell.
+12
+THE LANTERN KEEPERS
+Hermione laughed. "Saoirse, nobody walks to Worcestershire. We take the night train, and we take it quietly." [4]
+13
+THE LANTERN KEEPERS
+By midnight the platform was empty except for Saoirse, Hermione, and one very patient cat. The train, when it came, smelled of rain.
+© 2026 Example Press · www.example-press.invalid
+14</textarea>
+  <div class="row" style="align-items:flex-start">
+    <div style="flex:1;min-width:260px">
+      <label for="clean-dict"><strong>2 · Pronunciation dictionary</strong> — one per line, <em>written = say it like this</em></label>
+      <textarea id="clean-dict" rows="4" style="min-height:96px">Saoirse = Seer-sha
+Hermione = Her-my-oh-nee
+Worcestershire = Woos-ter-sher</textarea>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <strong style="font-size:14px;color:var(--muted)">3 · Cleanup rules</strong>
+      <label style="display:block;margin-top:6px"><input type="checkbox" id="opt-repeat" checked> Strip repeated running headers / footers</label>
+      <label style="display:block">…when a short line repeats at least
+        <select id="opt-threshold"><option value="2">2 times</option><option value="3" selected>3 times</option><option value="4">4 times</option></select></label>
+      <label style="display:block"><input type="checkbox" id="opt-pages" checked> Strip page numbers (“12”, “Page 12”, “- 12 -”)</label>
+      <label style="display:block"><input type="checkbox" id="opt-furniture" checked> Strip copyright / URL footer lines</label>
+      <label style="display:block"><input type="checkbox" id="opt-hyphen" checked> Rejoin words split by end-of-line hyphens</label>
+      <label style="display:block"><input type="checkbox" id="opt-notes" checked> Remove bracketed footnote markers like [4]</label>
+      <label style="display:block"><input type="checkbox" id="opt-abbr"> Expand Dr. / Mr. / Mrs. / Ms. (off by default — “St.” can mean Saint or Street)</label>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="clean-run" type="button">Clean &amp; preview</button>
+    <button class="btn ghost" id="clean-copy" type="button">Copy cleaned text</button>
+    <button class="btn ghost" id="clean-download" type="button">Download .txt</button>
+    <button class="btn ghost small" id="clean-sample" type="button">Restore sample</button>
+  </div>
+  <p class="status" id="clean-stats" aria-live="polite"></p>
+  <label for="clean-output"><strong>Cleaned preview</strong> — this exact text is what you paste into the converter</label>
+  <textarea id="clean-output" rows="10" readonly style="min-height:190px;background:#fffaf0"></textarea>
+  <details style="margin-top:12px"><summary>What was removed?</summary><ul id="clean-removed" style="margin:8px 0"></ul></details>
+  <p class="small"><strong>Honest status:</strong> this preview-and-copy cleanup works today. A <em>saved</em> pronunciation dictionary inside the main converter is a <strong>planned feature (coming soon)</strong>, not a current Free or Pro entitlement — see <a href="/terms/">Terms</a>. In the <a href="/pdf-to-audiobook/">PDF converter</a> itself, bare page numbers are already removed automatically; repeated running headers can still slip through, which is exactly what this page is for.</p>
+</section>
+<div class="trust"><span>✓ Runs in your browser — paste is not uploaded</span><span>✓ Free preview, no sign-in</span><span>✓ Copy straight into the main converter</span><span>✓ Saved dictionary in the engine: planned</span></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var sample=$('clean-input').value, sampleDict=$('clean-dict').value;
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function parseDict(){
+  var map={},order=[];
+  $('clean-dict').value.split(/\n/).forEach(function(line){
+    var m=line.split(/\s*(?:=|->|\t)\s*/);
+    if(m.length>=2 && m[0].trim() && m[1].trim()){var k=m[0].trim().toLowerCase(); if(!(k in map))order.push(m[0].trim()); map[k]=m[1].trim();}
+  });
+  order.sort(function(a,b){return b.length-a.length});
+  return {map:map,order:order};
+}
+function clean(){
+  var raw=$('clean-input').value;
+  var removed={}, removedLines=0;
+  function note(line){var k=line.trim(); if(k){removed[k]=(removed[k]||0)+1; removedLines++;}}
+  var lines=raw.replace(/\r\n?/g,'\n').split('\n');
+  // frequency of short, non-sentence lines (running heads / footers)
+  var freq={};
+  lines.forEach(function(l){var t=l.trim(); if(t.length>=2&&t.length<=90&&!/[.!?;]$/.test(t)&&!/^(chapter|part|book|section)\b/i.test(t)){var k=t.toLowerCase(); freq[k]=(freq[k]||0)+1;}});
+  var threshold=+$('opt-threshold').value;
+  var kept=[];
+  lines.forEach(function(l){
+    var t=l.trim();
+    if(!t){kept.push('');return;}
+    if($('opt-pages').checked && (/^\d{1,4}$/.test(t)||/^[-–—\[]\s*\d{1,4}\s*[-–—\]]$/.test(t)||/^page\s+(\d{1,4}|[ivxlcdm]+)(\s+of\s+\d+)?$/i.test(t)||/^\d{1,4}\s*\/\s*\d{1,4}$/.test(t))){note(t);return;}
+    if($('opt-furniture').checked && (/^(©|\(c\)|copyright\b)/i.test(t)||/all rights reserved/i.test(t)||/^(https?:\/\/|www\.)\S+$/i.test(t)||/^isbn\b/i.test(t))){note(t);return;}
+    if($('opt-repeat').checked && t.length<=90 && !/[.!?;]$/.test(t) && !/^(chapter|part|book|section)\b/i.test(t) && (freq[t.toLowerCase()]||0)>=threshold){note(t);return;}
+    kept.push(l.replace(/\s+$/,''));
+  });
+  var text=kept.join('\n');
+  if($('opt-hyphen').checked){text=text.replace(/([A-Za-z])-\n([a-z])/g,'$1$2');}
+  var notesRemoved=0;
+  if($('opt-notes').checked){text=text.replace(/\s*\[\d{1,3}\]/g,function(){notesRemoved++;return '';});}
+  if($('opt-abbr').checked){
+    var abbr={'Dr.':'Doctor','Mr.':'Mister','Mrs.':'Missus','Ms.':'Miss'};
+    text=text.replace(/\b(Dr|Mr|Mrs|Ms)\.(?=\s+[A-Z])/g,function(m,p1){return abbr[p1+'.'];});
+  }
+  // pronunciation dictionary: single pass, longest match first, whole words
+  var d=parseDict(), replacements=0, perWord={};
+  if(d.order.length){
+    var re=new RegExp('(?<![A-Za-z])('+d.order.map(escRe).join('|')+')(?![A-Za-z])','gi');
+    text=text.replace(re,function(m){replacements++; perWord[m]=(perWord[m]||0)+1; return d.map[m.toLowerCase()];});
+  }
+  text=text.replace(/\n{3,}/g,'\n\n').replace(/[ \t]{2,}/g,' ').trim();
+  $('clean-output').value=text;
+  var mins=Math.max(1,Math.round(text.length/850));
+  var dictNote=d.order.length?(' · '+replacements+' pronunciation replacement'+(replacements===1?'':'s')+' from '+d.order.length+' dictionary entr'+(d.order.length===1?'y':'ies')):' · no dictionary entries';
+  $('clean-stats').textContent=raw.length.toLocaleString()+' → '+text.length.toLocaleString()+' characters · '+removedLines+' line'+(removedLines===1?'':'s')+' stripped'+(notesRemoved?' · '+notesRemoved+' footnote marker'+(notesRemoved===1?'':'s')+' removed':'')+dictNote+' · ≈ '+mins+' min of narration at ~850 characters/minute.';
+  var ul=$('clean-removed'); ul.innerHTML='';
+  var keys=Object.keys(removed);
+  if(!keys.length && !notesRemoved){var li=document.createElement('li'); li.textContent='Nothing removed with the current rules. Lower the repeat threshold to 2 for a short excerpt, or check the checkboxes.'; ul.appendChild(li);}
+  keys.forEach(function(k){var li=document.createElement('li'); li.textContent='“'+k+'” × '+removed[k]; ul.appendChild(li);});
+  if(notesRemoved){var li2=document.createElement('li'); li2.textContent='Bracketed footnote markers × '+notesRemoved; ul.appendChild(li2);}
+  Object.keys(perWord).forEach(function(k){var li3=document.createElement('li'); li3.textContent='Pronunciation: '+k+' → '+d.map[k.toLowerCase()]+' × '+perWord[k]; ul.appendChild(li3);});
+}
+$('clean-run').addEventListener('click',clean);
+['clean-input','clean-dict'].forEach(function(id){$(id).addEventListener('input',clean);});
+['opt-repeat','opt-threshold','opt-pages','opt-furniture','opt-hyphen','opt-notes','opt-abbr'].forEach(function(id){$(id).addEventListener('change',clean);});
+$('clean-copy').addEventListener('click',function(){
+  var out=$('clean-output'); out.select();
+  function done(){$('clean-stats').textContent='Copied. Paste it into the main converter (Text page → paste text), add “Chapter 1” lines if you want chapter splits, then generate.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,function(){document.execCommand('copy');done();});}
+  else{document.execCommand('copy');done();}
+});
+$('clean-download').addEventListener('click',function(){
+  var blob=new Blob([$('clean-output').value],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cleaned-for-audiobook.txt'; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+$('clean-sample').addEventListener('click',function(){$('clean-input').value=sample;$('clean-dict').value=sampleDict;clean();});
+clean();
+})();
+</script>
+"""
+
+urls.append(page("pronunciation-dictionary",
+    "Pronunciation Dictionary & PDF Header Cleanup for Audiobooks",
+    "Preview tool: strip PDF running headers, footers and page numbers, rejoin hyphenated words, and apply a pronunciation dictionary respelling before you generate an audiobook. Free, in your browser.",
+    "Pronunciation Dictionary &amp; PDF Cleanup",
+    "Two things ruin an otherwise good AI audiobook: the narrator reading the running header on every page, and a heroine whose name is pronounced wrong 400 times. Paste a sample below, strip the page furniture, respell the names, and copy the cleaned text into the converter.",
+    "book",
+    """
+<h2>Why clean before you generate?</h2>
+<p>A PDF is a picture of pages, not a stream of prose. Copy text out of one — or let a converter extract it — and you inherit the furniture: the book title repeated at the top of every page, a folio number at the bottom, a copyright line, words snapped in half by end-of-line hyphens. Read aloud, that becomes <em>“The Lantern Keepers. Saoirse folded the map… twelve. The Lantern Keepers. Hermione laughed… thirteen.”</em> Nobody finishes that audiobook.</p>
+<p>Names are the other failure mode. A narrator voice guesses at unfamiliar spellings, and it guesses the same wrong way every time. The fix used by audiobook producers is a pronunciation dictionary: a list that says <em>this spelling, said like this</em>. Here you write the respelling in plain letters — <strong>Saoirse = Seer-sha</strong> — and the preview rewrites the text so the voice reads what you wrote. It is a text substitution, not magic phonetics, which is exactly why it is predictable: what you see in the preview is what gets narrated.</p>
+<h2>How the cleanup decides what to strip</h2>
+<table><tr><th>Pattern</th><th>Rule in this preview</th><th>Watch out for</th></tr>
+<tr><td>Running header / footer</td><td>A short line (≤90 characters, no sentence-ending punctuation) that repeats at least 3 times is removed everywhere. Lower the threshold to 2 for a two-page excerpt.</td><td>A repeated refrain or chorus line can look like a header — check “What was removed?” before copying.</td></tr>
+<tr><td>Page numbers</td><td>Bare numbers, “Page 12”, “- 12 -”, “[12]” and “12 / 340” on their own line.</td><td>A lone year or quantity on its own line will also go; rare in prose, common in tables.</td></tr>
+<tr><td>Copyright / URL footers</td><td>Lines starting with © or “Copyright”, “all rights reserved”, a bare URL, or an ISBN line.</td><td>Only whole lines — a copyright sentence inside a paragraph stays.</td></tr>
+<tr><td>Hyphenated line breaks</td><td><em>inter-</em> + newline + <em>rupted</em> rejoins to <em>interrupted</em> when the next line starts lowercase.</td><td>True compound words split at the hyphen (<em>well-</em>known) lose the hyphen; usually harmless when spoken.</td></tr>
+<tr><td>Footnote markers</td><td>Bracketed numbers like [4] are removed.</td><td>Legal or technical text where [4] is a real reference you want read — untick the rule.</td></tr>
+<tr><td>Chapter headings</td><td>Lines starting with Chapter / Part / Book / Section are never treated as repeated furniture.</td><td>Keep them: the <a href="/text-to-audiobook/">text converter</a> splits chapters on “Chapter N” lines.</td></tr></table>
+<h2>Writing respellings that actually work</h2>
+<div class="grid">
+<div class="card"><h3>Spell the sound, not the origin</h3><p>Use ordinary English syllables with hyphens for stress: <em>Nguyen = Win</em>, <em>Worcestershire = Woos-ter-sher</em>, <em>Cholmondeley = Chum-lee</em>. If you would read the respelling correctly cold, the voice probably will too.</p></div>
+<div class="card"><h3>One entry per spelling</h3><p>Matching is whole-word and case-insensitive, longest entry first, so <em>St. John</em> can have its own entry beside <em>John</em>. Possessives need care: add <em>Saoirse's = Seer-shas</em> if the name often appears with an ’s.</p></div>
+<div class="card"><h3>Test on one chapter first</h3><p>Clean and generate a single chapter, listen for the names, adjust the respelling, then do the book. Five minutes here saves re-generating ten hours later.</p></div>
+</div>
+<h2>The workflow, start to finish</h2>
+<p><strong>1.</strong> Copy a few pages from your PDF, or paste a chapter draft, into the box above. <strong>2.</strong> Add dictionary entries for every name, place and invented word the voice is likely to mangle. <strong>3.</strong> Read the “What was removed?” list — if a real line was stripped, raise the repeat threshold or untick a rule. <strong>4.</strong> Copy the cleaned text into the <a href="/text-to-audiobook/#tool">main converter</a> (paste-text option), keeping “Chapter 1”, “Chapter 2” lines so chapters split correctly. <strong>5.</strong> Generate chapter by chapter and download WAVs, or export one M4B with chapter markers.</p>
+<p>Working from a whole PDF instead of pasted text? The <a href="/pdf-to-audiobook/">PDF to audiobook converter</a> already drops bare page numbers automatically; repeated running headers can still slip through there, so for a header-heavy document, cleaning the extracted text here first gives you a preview the direct route cannot. Scanned-image PDFs still need OCR before either route — if you cannot select a sentence in your PDF reader, there is no text to clean.</p>
+<h2>What is live today, and what is planned</h2>
+<p><strong>Live today:</strong> this preview — header/footer/page-number stripping, de-hyphenation, footnote-marker removal and pronunciation respelling applied to text you paste, with copy/download. <strong>Planned (coming soon):</strong> a saved pronunciation dictionary inside the main converter that applies automatically to EPUB and PDF conversions, alongside the other planned features listed in the <a href="/terms/">Terms</a>. Planned features are not part of the current paid entitlement, so do not buy Pro for the dictionary — buy it, if at all, for what Pro does today.</p>
+<h2>Pricing is unchanged</h2>
+<p>The cleanup preview is free with no sign-in. Conversion pricing is the same as everywhere else on this site: <strong>Free</strong> converts up to 150,000 characters per conversion with 4 core voices; <strong>Pro</strong> is $4.99/month or $39/year and today removes the character cap, unlocks all 8 voices and includes commercial use. See the <a href="/pricing/">pricing page</a> for the full comparison.</p>
+<p class="small">Related: <a href="/pdf-to-audiobook/">PDF to audiobook</a> · <a href="/pdf-to-audio/">PDF to audio</a> · <a href="/text-to-audiobook/">Text to audiobook</a> · <a href="/epub-to-audiobook/">EPUB to audiobook</a></p>
+""",
+    [("Does the pronunciation dictionary work inside the main converter yet?",
+      "Not yet. A saved pronunciation dictionary inside the main converter is a planned feature (coming soon) and is not a current Free or Pro entitlement. What works today is this page: apply respellings to pasted text, preview the result, then copy the cleaned text into the main converter."),
+     ("Will headers, footers and page numbers be read aloud?",
+      "In the PDF converter, bare page numbers are removed automatically, but repeated running headers can still slip through. This preview strips repeated short header/footer lines, page-number lines, copyright and URL footer lines from pasted text so you can check exactly what will be narrated before generating."),
+     ("How do I write a pronunciation entry?",
+      "One per line as written = say it like this, using plain English syllables, for example Saoirse = Seer-sha. Matching is whole-word and case-insensitive, and the preview shows how many replacements were made."),
+     ("Is my pasted text uploaded?",
+      "No. The cleanup runs in your browser on this page; nothing you paste here is uploaded. The same applies to conversion in the main tool today."),
+     ("What does it cost?",
+      "The cleanup preview is free with no sign-in. Conversion is Free up to 150,000 characters per conversion; Pro ($4.99/month or $39/year) removes the character cap and unlocks all 8 voices. The planned saved dictionary is not part of the current Pro entitlement.")],
+    tool_html=CLEANUP_TOOL))
+
 
 # ---------------- Pricing / Terms / Privacy (no tool box duplication issue: keep tool for pricing too) ----------------
 urls.append(page("pricing", "Pricing — Free to Start, Pro $4.99/month or $39/year",
@@ -565,7 +739,7 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     pri = "1.0" if u == DOMAIN + "/" else "0.9"
-    sm.append(f"<url><loc>{u}</loc><lastmod>2026-12-30</lastmod><priority>{pri}</priority></url>")
+    sm.append(f"<url><loc>{u}</loc><lastmod>2026-12-31</lastmod><priority>{pri}</priority></url>")
 sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm))
 open(os.path.join(ROOT, "_headers"), "w").write(
