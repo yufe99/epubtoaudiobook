@@ -2,9 +2,12 @@
 // Google OAuth + HMAC session; Waffo dual-mode test/prod checkout.
 // Guest checkout: buy click goes straight to Waffo, email entered there,
 // entitlement credited to that email; sign in with same email to claim.
-// Free local (browser Kokoro) conversion unlimited, never paywalled.
-// Pro Monthly $4.99 / Yearly $39: cloud fast lane (more voices/languages,
-// batch queue, pronunciation dictionary; yearly priority queue).
+// Free: 150,000 chars/conversion, 4 core voices, personal use.
+// Pro Monthly $4.99 / Yearly $39 (current entitlement): no character
+// cap, all 8 voices, chapter WAV + M4B export, commercial use.
+// Planned (coming soon, NOT current entitlement): cloud conversion,
+// batch queue, pronunciation dictionary, project history, M4B
+// mastering, more languages, yearly priority queue.
 // KV AUDIO_KV: user:<email>, waffo:setup-*, waffo:order:*, dedup.
 // Honest states: no Google creds -> sign_in_ready=false; no Waffo
 // key/setup -> store_not_ready; buttons enable only when ready.
@@ -97,11 +100,11 @@ function accountView(user, env) {
     auto_renew: active && !["canceling","canceled","subscription.canceling","subscription.canceled"].includes(user.subscription_status),
     subscription_status: active ? (user.subscription_status ?? "active") : null,
     cancel_at_period_end: active && ["canceling","subscription.canceling"].includes(user.subscription_status),
-    cloud_fast_lane: active,
-    cloud_voices: active,
-    batch_queue: active,
-    pronunciation_dictionary: active,
-    priority_queue: active && user.billing_period === "yearly",
+    // Current Pro entitlement only; planned features are not included yet.
+    no_character_cap: active,
+    all_voices: active,
+    commercial_use: active,
+    planned_features_not_included: ["cloud_conversion","batch_queue","pronunciation_dictionary","project_history","m4b_mastering","more_languages","priority_queue"],
     usage: { cloud_jobs: user.cloud_jobs || 0, local_unlimited: true },
   };
 }
