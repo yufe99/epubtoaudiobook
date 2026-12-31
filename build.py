@@ -82,7 +82,7 @@ def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplic
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261231">
 <script type="application/ld+json">{json.dumps(schema)}</script>
 <script type="application/ld+json">{json.dumps(faq_schema)}</script>
 </head><body>
@@ -103,7 +103,7 @@ def page(slug, title, desc, h1, lede, accept, body, faqs, schema_type="WebApplic
 <div><strong>Tools</strong>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}</div>
 <div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
 </div><div class="wrap small">Only convert books you own or have the right to use. DRM-protected files are not supported and we do not remove DRM.</div></footer>
-<script src="/assets/app.js" defer></script><script src="/assets/account.js" defer></script>
+<script src="/assets/app.js?v=20261231" defer></script><script src="/assets/account.js?v=20261231" defer></script>
 </body></html>"""
     path = os.path.join(ROOT, slug, "index.html") if slug else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -503,7 +503,7 @@ def simple(slug, title, desc, h1, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css"></head><body>
+<link rel="stylesheet" href="/assets/style.css?v=20261231"></head><body>
 <header><div class="wrap nav"><a class="logo" href="/">EPUB<span>to</span>Audiobook</a>
 <span class="badge" id="plan-badge">Free · no sign-in</span><nav>{nav}</nav><span id="auth-slot"></span></div></header>
 <main class="wrap"><h1>{h1}</h1>{body}</main>
@@ -511,7 +511,7 @@ def simple(slug, title, desc, h1, body):
 <div><strong>EPUBtoAudiobook</strong></div>
 <div><strong>Tools</strong>{''.join(f'<a href="{u}">{n}</a>' for n,u in NAV)}</div>
 <div><strong>Company &amp; Support</strong><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><p>Support email: <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--></p></div>
-</div></footer><script src="/assets/account.js" defer></script></body></html>"""
+</div></footer><script src="/assets/account.js?v=20261231" defer></script></body></html>"""
     path = os.path.join(ROOT, slug, "index.html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(doc)
@@ -570,7 +570,7 @@ sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm))
 open(os.path.join(ROOT, "_headers"), "w").write(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-    "/assets/*\n  Cache-Control: public, max-age=86400\n")
+    "/assets/*\n  Cache-Control: public, max-age=3600\n")
 open(os.path.join(ROOT, "README.md"), "w").write(
     "# EPUBtoAudiobook\n\nEPUB/PDF/text to audiobook converter — start free, Pro removes the character cap. "
     "(Kokoro-82M TTS). Live at https://epubtoaudiobook.online\n\n"
