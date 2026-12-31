@@ -351,6 +351,13 @@ async function waffoCheckout(request, env) {
   if (sess.status >= 300 || !checkoutUrl) return json({ error: "checkout_failed", http_status: sess.status, response: sess.data }, 502);
   order.waffo_session_id = d.sessionId || null;
   await kvPut(env, `waffo:order:${orderId}`, order);
+  const providerId = d.sessionId || d.id || d.checkoutId || checkoutUrl;
+  const checkoutProps = { plan_id: planKey, provider: "waffo" };
+  const derivedOrderId = await providerOrderId(providerId);
+  if (derivedOrderId) checkoutProps.order_id = derivedOrderId;
+  if (request.headers.get("x-shipsite-probe")) checkoutProps.probe = 1;
+  if (mode.test) checkoutProps.test = true;
+  await writeServerEvent(env, "checkout_started", checkoutProps);
   return json({ checkout_url: checkoutUrl, order_id: orderId, plan: planKey, amount: PRODUCTS[planKey].amount, environment: mode.environment, test_mode: mode.test });
 }
 
@@ -414,6 +421,9 @@ async function waffoWebhook(request, env) {
     if (order) { order.status = "refunded"; order.refunded_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }
     user.updated_at = new Date().toISOString();
     await kvPut(env, userKey(email), user);
+    const refundProps = { plan: planKey, amount_usd: eventAmount(d, order?.amount ?? PRODUCTS[planKey].amount) };
+    if (hookEnv === "test") refundProps.test = true;
+    await writeServerEvent(env, "refund", refundProps, { sid: meta.shipsite_sid });
     return done("refund_recorded", { environment: hookEnv });
   }
   if (["subscription.canceling", "subscription.canceled", "subscription.past_due", "subscription.uncanceled"].includes(type)) {
@@ -438,6 +448,9 @@ async function waffoWebhook(request, env) {
   user.updated_at = new Date().toISOString();
   await kvPut(env, userKey(email), user);
   if (order) { order.status = "credited"; order.credited_at = new Date().toISOString(); await kvPut(env, `waffo:order:${order.id}`, order); }
+  const purchaseProps = { plan: planKey, amount_usd: eventAmount(d, order?.amount ?? PRODUCTS[planKey].amount) };
+  if (hookEnv === "test") purchaseProps.test = true;
+  await writeServerEvent(env, "purchase", purchaseProps, { sid: meta.shipsite_sid });
   return done("credited", { plan: planKey, environment: hookEnv, ...accountView(user, env) });
 }
 
@@ -536,6 +549,144 @@ async function payStatus(env) {
 }
 
 
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_expired", "payment_failed", "checkout_error",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const HEX16_RE = /^[0-9a-f]{16}$/;
+const HEX40_RE = /^[0-9a-f]{40}$/;
+
+function randomHex16() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  let out = "";
+  for (const b of bytes) out += b.toString(16).padStart(2, "0");
+  return out;
+}
+const newEventId = (prefix) => `${prefix}${randomHex16()}`;
+
+function trustedEventMarker(env) {
+  const marker = {};
+  const version = typeof env?.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
+  if (version && /^[A-Za-z0-9._:-]{1,80}$/.test(version)) {
+    marker.site_version_id = version;
+    return marker;
+  }
+  const commit = typeof env?.CF_PAGES_COMMIT_SHA === "string" ? env.CF_PAGES_COMMIT_SHA.trim().toLowerCase() : "";
+  if (HEX40_RE.test(commit)) marker.site_commit_sha = commit;
+  return marker;
+}
+
+function applyTrustedMarker(env, props) {
+  const marker = trustedEventMarker(env);
+  delete props.site_version_id;
+  delete props.site_commit_sha;
+  if (marker.site_version_id) props.site_version_id = marker.site_version_id;
+  if (marker.site_commit_sha) props.site_commit_sha = marker.site_commit_sha;
+  return props;
+}
+
+function sanitizeProps(input) {
+  const out = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return out;
+  let count = 0;
+  for (const [key, value] of Object.entries(input)) {
+    if (count >= 24) break;
+    if (typeof key !== "string" || !/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (value === undefined || value === null) continue;
+    if (typeof value === "number") {
+      if (Number.isFinite(value)) { out[key] = value; count++; }
+    } else if (typeof value === "boolean") {
+      out[key] = value; count++;
+    } else if (typeof value === "string") {
+      out[key] = value.slice(0, 200); count++;
+    }
+  }
+  return out;
+}
+
+function cleanPath(value) {
+  let s = typeof value === "string" ? value.trim() : "/";
+  if (!s) s = "/";
+  const q = s.indexOf("?");
+  if (q >= 0) s = s.slice(0, q);
+  const h = s.indexOf("#");
+  if (h >= 0) s = s.slice(0, h);
+  if (!s.startsWith("/")) s = `/${s}`;
+  return s.slice(0, 300);
+}
+
+function cleanSid(value) {
+  return typeof value === "string" && HEX16_RE.test(value) ? value : "";
+}
+
+async function storeEvent(env, row) {
+  if (!env || !env.DB || typeof env.DB.prepare !== "function") return false;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(row.id, row.name, row.path, JSON.stringify(row.props || {}), row.occurred_at, row.sid || "").run();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function writeServerEvent(env, name, props, opts = {}) {
+  const eventProps = applyTrustedMarker(env, sanitizeProps(props));
+  if (opts.probe) eventProps.probe = 1;
+  if (opts.test) eventProps.test = true;
+  return storeEvent(env, {
+    id: newEventId("evs_"),
+    name,
+    path: cleanPath(opts.path),
+    props: eventProps,
+    occurred_at: new Date().toISOString(),
+    sid: cleanSid(opts.sid),
+  });
+}
+
+async function providerOrderId(value) {
+  if (!value) return undefined;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return b64url(digest);
+}
+
+function eventAmount(data, fallback) {
+  const candidates = [
+    data?.amount, data?.refundAmount, data?.amountRefunded,
+    data?.refund?.amount, data?.order?.amount, data?.total, data?.price,
+    fallback,
+  ];
+  for (const candidate of candidates) {
+    if (candidate === undefined || candidate === null || candidate === "") continue;
+    const n = typeof candidate === "number" ? candidate : Number(candidate);
+    if (Number.isFinite(n) && n >= 0) return n;
+  }
+  return 0;
+}
+
+async function siteEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "bad_body" }, 400);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "invalid_name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "server_only_event" }, 400);
+  const props = applyTrustedMarker(env, sanitizeProps(body.props));
+  if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) props.probe = 1;
+  const stored = await storeEvent(env, {
+    id: newEventId("evt_"),
+    name,
+    path: cleanPath(body.path),
+    props,
+    occurred_at: new Date().toISOString(),
+    sid: cleanSid(body.sid),
+  });
+  return json({ ok: true, stored });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -551,5 +702,6 @@ export async function handleApi(request, env) {
   if (path === "/api/waffo/webhook") return waffoWebhook(request, env);
   if (path === "/api/pay/reconcile" || path === "/api/waffo/reconcile") return waffoReconcile(request, env);
   if (path === "/api/pay/cancel" || path === "/api/waffo/cancel-subscription") return waffoCancel(request, env);
+  if (path === "/api/_site/events") return siteEvents(request, env);
   return json({ error: "not_found" }, 404);
 }
