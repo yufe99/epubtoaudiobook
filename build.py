@@ -49,7 +49,7 @@ def tool_box(accept_hint):
     <button class="btn ghost" id="m4b" type="button" disabled>Export M4B with chapters</button>
   </div>
   <div class="progress" id="progress"><div class="bar"><i id="bar-fill"></i></div></div>
-  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books. Cloud conversion is coming soon.</p>
+  <p class="status" id="status">Free plan: standard speed, up to 150,000 characters per conversion. Pro removes the cap for whole books.</p>
 </section>
 <div class="trust"><span>✓ Start free — no account</span><span>✓ Real chapters, WAV + M4B</span><span>✓ 4 core voices free · all 8 voices with Pro</span><span>✓ Pro: no character cap</span></div>
 <script>document.getElementById('speed').addEventListener('input',e=>document.getElementById('speed-val').textContent=(+e.target.value).toFixed(2)+'×');</script>
@@ -116,10 +116,10 @@ PRICING_CARDS = """
 <ul><li>Up to 150,000 characters per conversion</li><li>Standard generation speed</li><li>4 core voices, speed control</li><li>One book at a time, chapter by chapter</li><li>Chapter WAV + basic M4B export</li><li>Personal use</li></ul>
 <a class="btn" href="#tool">Start converting</a></div>
 <div class="price"><h3>Pro Monthly</h3><div class="amt">$4.99 USD per month</div><p class="small">whole books, no character cap</p>
-<ul><li>Everything in Free, without the character cap</li><li>All 8 voices unlocked</li><li>Chapter WAV + M4B export</li><li>Commercial use included</li><li>Coming soon (planned): cloud whole-book conversion</li><li>Coming soon (planned): batch library conversion, more languages</li><li>Coming soon (planned): pronunciation dictionary, project history, M4B mastering</li></ul>
+<ul><li>Everything in Free, without the character cap</li><li>All 8 voices unlocked</li><li>Chapter WAV + M4B export</li><li>Commercial use included</li></ul>
 <button class="btn" data-buy="monthly">Upgrade to Pro</button></div>
 <div class="price best"><span class="tag">Best value</span><h3>Pro Yearly</h3><div class="amt">$39 USD per year</div><p class="small">about $3.25/month · two months free</p>
-<ul><li>Everything in Pro Monthly</li><li>Coming soon (planned): priority cloud queue</li><li>Coming soon (planned): early access to new voices</li><li>Best price for weekly converters</li></ul>
+<ul><li>Everything in Pro Monthly</li><li>Two months free versus monthly</li><li>Best price for weekly converters</li></ul>
 <button class="btn" data-buy="yearly">Upgrade to Pro Yearly</button></div>
 </div>
 <p data-pay-note><strong>Subscription terms:</strong> Pro Monthly costs $4.99 USD per month and Pro Yearly costs $39 USD per year. Your subscription auto-renews at the same price at the end of each billing period until you cancel. To cancel, email <!--email_off--><!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off--><!--/email_off--> with subject "Cancel Pro" at least 24 hours before renewal; access continues to the end of the paid period and no further charge is made. 14-day full refund. Secure checkout by Waffo.</p>
@@ -127,12 +127,9 @@ PRICING_CARDS = """
 <h2>Compare plans</h2>
 <table><tr><th></th><th>Free</th><th>Pro</th></tr>
 <tr><td>Characters per conversion</td><td>150,000</td><td>No cap — whole books</td></tr>
-<tr><td>Speed</td><td>Standard</td><td>Standard (cloud fast lane coming soon; yearly priority queue planned)</td></tr>
-<tr><td>Voices</td><td>4 core voices</td><td>All 8 voices (more languages coming soon)</td></tr>
-<tr><td>Batch library conversion</td><td>—</td><td>Coming soon (planned)</td></tr>
-<tr><td>Pronunciation dictionary &amp; chapter editor</td><td>—</td><td>Coming soon (planned)</td></tr>
-<tr><td>Export</td><td>Chapter WAV + M4B</td><td>Chapter WAV + M4B (mastering with cover &amp; metadata coming soon)</td></tr>
-<tr><td>Project history</td><td>—</td><td>Coming soon (planned)</td></tr>
+<tr><td>Speed</td><td>Standard</td><td>Standard</td></tr>
+<tr><td>Voices</td><td>4 core voices</td><td>All 8 voices</td></tr>
+<tr><td>Export</td><td>Chapter WAV + M4B</td><td>Chapter WAV + M4B</td></tr>
 <tr><td>Use</td><td>Personal</td><td>Commercial use included</td></tr></table>
 """
 
@@ -146,11 +143,11 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
     "book",
     """
 <h2>Free to start, Pro when the book is long</h2>
-<p>The Free plan converts up to 150,000 characters at a time at standard speed — plenty for articles, papers and the first chapters of a novel. When you want the whole book in one conversion, <strong>Pro</strong> removes the character cap and unlocks all 8 voices and commercial use. Planned (coming soon): cloud whole-book conversion, batch library conversion, more languages, pronunciation dictionary, project history and M4B mastering. No credits to count, no per-character meter — one flat price.</p>
+<p>The Free plan converts up to 150,000 characters at a time at standard speed — plenty for articles, papers and the first chapters of a novel. When you want the whole book in one conversion, <strong>Pro</strong> removes the character cap and unlocks all 8 voices and commercial use. No credits to count, no per-character meter — one flat price.</p>
 <div class="grid">
-<div class="card"><h3>Whole books with Pro</h3><p>Free converts up to 150,000 characters at a time; Pro removes the cap so the entire AI audiobook converts in one go. Cloud conversion is coming soon (planned).</p></div>
+<div class="card"><h3>Whole books with Pro</h3><p>Free converts up to 150,000 characters at a time; Pro removes the cap so the entire AI audiobook converts in one go.</p></div>
 <div class="card"><h3>Real chapters, real files</h3><p>Chapters are detected from the book structure, renamed if you like, then exported as individual WAV files or one M4B with chapter markers for Apple Books and VLC.</p></div>
-<div class="card"><h3>Natural voices, more with Pro</h3><p>Four core voices free, all 8 voices with Pro. More languages are coming soon (planned). Preview with the sample chapter before committing to a whole book.</p></div>
+<div class="card"><h3>Natural voices, more with Pro</h3><p>Four core voices free, all 8 voices with Pro. Preview with the sample chapter before committing to a whole book.</p></div>
 </div>
 <h2>Which format should you start from?</h2>
 <table><tr><th>Source</th><th>Best for</th><th>Watch out for</th></tr>
@@ -160,15 +157,15 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
 <tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr></table>
 <h2>Pricing</h2>""" + PRICING_CARDS,
     [("What does the Free plan include?",
-      "Up to 150,000 characters per conversion at standard speed, 4 core voices, chapter WAV downloads and basic M4B export — no account needed. Pro removes the character cap and unlocks all 8 voices. Cloud conversion is coming soon (planned)."),
+      "Up to 150,000 characters per conversion at standard speed, 4 core voices, chapter WAV downloads and basic M4B export — no account needed. Pro removes the character cap and unlocks all 8 voices."),
      ("Why upgrade to Pro?",
-      "Today Pro removes the character cap for a whole-book AI audiobook, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud whole-book conversion, batch library conversion, more languages, pronunciation dictionary, project history and M4B mastering."),
+      "Today Pro removes the character cap for a whole-book AI audiobook, unlocks all 8 voices and includes commercial use."),
      ("What audio format do I get?",
       "Each chapter downloads as a WAV file, and you can export the whole book as a single M4B with chapter markers that Apple Books, VLC and most audiobook players understand."),
      ("Can I convert a Kindle book?",
       "Only if you have a DRM-free EPUB of it. We do not remove DRM, and Kindle AZW/KFX files are not supported. Public-domain books from Project Gutenberg work perfectly."),
      ("How long does a novel take?",
-      "Roughly 850 characters become one minute of audio. On the Free plan generation runs at standard speed, chapter by chapter, and finished chapters download immediately. Pro removes the character cap for the whole book; cloud conversion is coming soon (planned).")]))
+      "Roughly 850 characters become one minute of audio. On the Free plan generation runs at standard speed, chapter by chapter, and finished chapters download immediately. Pro removes the character cap for the whole book.")]))
 
 # ---------------- EPUB ----------------
 urls.append(page("epub-to-audiobook", "EPUB to Audiobook — Converter with Real Chapters",
@@ -217,7 +214,7 @@ urls.append(page("pdf-to-audiobook", "PDF to Audiobook — Listen to PDFs as Aud
 <div class="card"><h3>3. Split huge documents</h3><p>A 600-page textbook narrates fine, but generate the chapters you need this week first and download them as they finish.</p></div>
 </div>
 <h2>Good uses</h2>
-<p>Academic papers on a walk, compliance manuals at 1.2×, a thesis draft read back to catch clumsy sentences, and long reports you would otherwise skim. Generate the chapters you need first, or let Pro remove the cap for the whole document. Batch conversion is coming soon (planned).</p>
+<p>Academic papers on a walk, compliance manuals at 1.2×, a thesis draft read back to catch clumsy sentences, and long reports you would otherwise skim. Generate the chapters you need first, or let Pro remove the cap for the whole document.</p>
 """,
     [("My PDF produced no text. Why?",
       "It is almost certainly a scanned-image PDF with no embedded text layer. Run OCR first, then convert the OCR'd PDF here."),
@@ -255,9 +252,9 @@ urls.append(page("text-to-audiobook", "Text to Audiobook — Paste Text, Get Cha
      ("Can I upload a .txt or .md file instead?",
       "Yes — drop it on the box above. Markdown files work; formatting symbols are mostly ignored by the voice."),
      ("Does pasted text leave my device?",
-      "Conversion happens on your device today. Planned Pro cloud conversion, when it launches, will upload only the text needed to generate your audiobook."),
+      "Conversion happens on your device today."),
      ("What if the voice mispronounces names?",
-      "Respell the name phonetically in the pasted text (for example “Hermione” → “Her-my-oh-nee”). A Pro pronunciation dictionary is planned (coming soon) to handle this properly.")]))
+      "Respell the name phonetically in the pasted text (for example “Hermione” → “Her-my-oh-nee”).")]))
 
 # ---------------- Maker ----------------
 urls.append(page("audiobook-maker", "Audiobook Maker — Make an Audiobook from Your Book",
@@ -280,11 +277,11 @@ urls.append(page("audiobook-maker", "Audiobook Maker — Make an Audiobook from 
     [("Can I sell an audiobook made here?",
       "You own the audio you generate from text you have rights to. Store policies differ — Audible/ACX restricts AI narration, while direct sales are generally your call with honest labeling. Check current rules before listing."),
      ("How long does making a full audiobook take?",
-      "Generation runs at standard speed, chapter by chapter. Pro removes the character cap; cloud conversion is coming soon (planned)."),
+      "Generation runs at standard speed, chapter by chapter. Pro removes the character cap."),
      ("What format do audiobook apps want?",
       "M4B with chapter markers — exactly what the export button produces. Chapter WAVs are your lossless masters."),
      ("Can different characters have different voices?",
-      "Free uses one narrator per book. Multi-voice casting is planned (coming soon) for Pro."),
+      "Each conversion uses one narrator voice for the whole book, on both Free and Pro."),
      ("My manuscript is in Word. What do I do?",
       "Export it to EPUB (Word, Scrivener and Calibre all can) for clean chapters, or paste the text with “Chapter N” headings.")]))
 
@@ -296,24 +293,23 @@ urls.append(page("ai-audiobook-generator", "AI Audiobook Generator — Whole Boo
     "book",
     """
 <h2>How the generator works</h2>
-<p>Load a book, check the chapters, pick a voice, generate. The Free plan converts up to 150,000 characters at a time at standard speed — enough for long articles and a good run of chapters. Pro removes the character cap and unlocks all 8 voices today. Planned (coming soon): cloud conversion, batch library conversion, more languages and M4B mastering.</p>
+<p>Load a book, check the chapters, pick a voice, generate. The Free plan converts up to 150,000 characters at a time at standard speed — enough for long articles and a good run of chapters. Pro removes the character cap and unlocks all 8 voices today.</p>
 <table><tr><th></th><th>Free</th><th>Pro</th></tr>
 <tr><td>Per conversion</td><td>150,000 characters</td><td>Whole books, no cap</td></tr>
-<tr><td>Speed</td><td>Standard, chapter by chapter</td><td>Standard (cloud fast lane coming soon)</td></tr>
-<tr><td>Voices</td><td>4 core voices</td><td>All 8 voices (more languages coming soon)</td></tr>
-<tr><td>Batch &amp; history</td><td>One book at a time</td><td>Coming soon (planned)</td></tr>
-<tr><td>Output</td><td>Chapter WAV + M4B</td><td>Chapter WAV + M4B (mastering coming soon)</td></tr></table>
+<tr><td>Speed</td><td>Standard, chapter by chapter</td><td>Standard, chapter by chapter</td></tr>
+<tr><td>Voices</td><td>4 core voices</td><td>All 8 voices</td></tr>
+<tr><td>Output</td><td>Chapter WAV + M4B</td><td>Chapter WAV + M4B</td></tr></table>
 <h2>When Pro is worth paying for</h2>
-<p>If you convert books weekly and want no character cap, all 8 voices and commercial use today — with cloud conversion, more languages, a pronunciation dictionary and batch queue planned (coming soon) — Pro ($4.99/month or $39/year) is the whole-book option — one flat price, no credits to count. Compare starting formats on the <a href="/epub-to-audiobook/">EPUB</a>, <a href="/pdf-to-audiobook/">PDF</a> and <a href="/text-to-audiobook/">text</a> pages.</p>
+<p>If you convert books weekly and want no character cap, all 8 voices and commercial use today Pro ($4.99/month or $39/year) is the whole-book option — one flat price, no credits to count. Compare starting formats on the <a href="/epub-to-audiobook/">EPUB</a>, <a href="/pdf-to-audiobook/">PDF</a> and <a href="/text-to-audiobook/">text</a> pages.</p>
 """,
     [("What are the Free plan limits?",
-      "150,000 characters per conversion, standard speed, 4 core voices, one book at a time. Pro removes the cap for whole books. Cloud conversion is coming soon."),
+      "150,000 characters per conversion, standard speed, 4 core voices, one book at a time. Pro removes the cap for whole books."),
      ("How natural are the voices?",
       "Far better than classic robotic TTS — natural pacing and intonation in American and British voices. Preview with the sample chapter."),
      ("Can I convert a whole novel?",
-      "Yes — on Free in chapter batches of up to 150,000 characters, or with Pro, which removes the cap. Cloud conversion is coming soon (planned)."),
+      "Yes — on Free in chapter batches of up to 150,000 characters, or with Pro, which removes the cap."),
      ("Which languages are supported?",
-      "Free voices are English (American and British). Pro unlocks all 8 voices; more languages are coming soon (planned)."),
+      "Free voices are English (American and British). Pro unlocks all 8 voices."),
      ("Is my book used to train anything?",
       "No. Your books are never used to train models.")]))
 
@@ -342,7 +338,7 @@ urls.append(page("epub-to-audio", "EPUB to Audio — Convert Ebooks to Audio Fil
      ("Can I convert only part of a book?",
       "Yes — uncheck chapters you don't want before generating. Only checked chapters are narrated."),
      ("Does conversion work on a phone?",
-      "Conversion is heavy for mobile CPUs; a laptop is recommended. Planned Pro cloud conversion will work from any device when it launches."),
+      "Conversion is heavy for mobile CPUs; a laptop is recommended."),
      ("Is the audio mine to keep?",
       "Yes — keep, copy and back up the audio you generate from your book.")]))
 
@@ -378,7 +374,7 @@ urls.append(page("ebook-to-audiobook", "Ebook to Audiobook — Listen to Ebooks 
      ("Is converting my ebook legal?",
       "Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio."),
      ("How long does a whole ebook take?",
-      "Free converts up to 150,000 characters per conversion at standard speed, chapter by chapter. Pro removes the character cap for the whole book; cloud conversion is coming soon (planned)."),
+      "Free converts up to 150,000 characters per conversion at standard speed, chapter by chapter. Pro removes the character cap for the whole book."),
      ("Where do I listen to the finished audiobook?",
       "Export the M4B and open it in Apple Books or VLC — chapter markers and position memory work like a commercial audiobook. Chapter WAVs play anywhere.")]))
 
@@ -431,7 +427,7 @@ urls.append(page("txt-to-audiobook", "TXT to Audiobook — Turn a Text File into
      ("Is there a length limit?",
       "Free converts up to 150,000 characters per conversion — generate in batches, or let Pro remove the cap for the whole file."),
      ("Does my text file get uploaded?",
-      "Conversion runs on your device today; the file is parsed and narrated locally. Planned Pro cloud conversion is coming soon and will be disclosed before launch.")]))
+      "Conversion runs on your device today; the file is parsed and narrated locally.")]))
 urls.append(page("book-to-audiobook", "Book to Audiobook — Turn a Book You Own into Audio",
     "Turn a book you own into an audiobook from its EPUB, PDF or text edition: real chapters, natural voices, WAV + M4B. Start free; Pro removes the character cap.",
     "Book to Audiobook",
@@ -454,7 +450,7 @@ urls.append(page("book-to-audiobook", "Book to Audiobook — Turn a Book You Own
      ("Is converting my book legal?",
       "Converting a book you own for your own listening is the intended use. Only convert books you own or have the right to use, and do not redistribute the audio."),
      ("How long does a whole book take?",
-      "Roughly 850 characters become a minute of audio. Free converts up to 150,000 characters at a time, chapter by chapter; Pro removes the cap. Cloud conversion is coming soon (planned)."),
+      "Roughly 850 characters become a minute of audio. Free converts up to 150,000 characters at a time, chapter by chapter; Pro removes the cap."),
      ("Where do I listen?",
       "Export the M4B for Apple Books or VLC with chapter markers, or keep chapter WAVs for any player.")]))
 urls.append(page("pdf-to-audio", "PDF to Audio — Convert PDF Documents to Audio Files",
@@ -486,13 +482,13 @@ urls.append(page("pdf-to-audio", "PDF to Audio — Convert PDF Documents to Audi
 urls.append(page("pricing", "Pricing — Free to Start, Pro $4.99/month or $39/year",
     "EPUBtoAudiobook pricing: Free plan with 150,000 characters per conversion, Pro with no character cap $4.99/month or $39/year.",
     "Pricing",
-    "Start free. Pro removes the cap and unlocks all 8 voices; cloud and batch conversion are coming soon (planned).",
+    "Start free. Pro removes the character cap, unlocks all 8 voices and includes commercial use.",
     "book",
     PRICING_CARDS + """
 <h2>Which plan fits you?</h2>
-<p>Free is built for articles, papers and trying a book's first chapters. Pro is built for finishing books: no character cap, all 8 voices and commercial use today. Planned (coming soon): cloud fast lane, batch library conversion, pronunciation dictionary, project history, M4B mastering and (yearly) priority queue. Yearly is two months free versus monthly.</p>
+<p>Free is built for articles, papers and trying a book's first chapters. Pro is built for finishing books: no character cap, all 8 voices and commercial use today. Yearly is two months free versus monthly.</p>
 """,
-    [("What does Pro add?", "Pro ($4.99/month or $39/year) today removes the character cap, unlocks all 8 voices and includes commercial use. Planned (coming soon): cloud generation, more languages, a pronunciation dictionary, batch queue and (yearly) priority queue. Free keeps its 150,000-character allowance."),
+    [("What does Pro add?", "Pro ($4.99/month or $39/year) today removes the character cap, unlocks all 8 voices and includes commercial use. Free keeps its 150,000-character allowance."),
      ("Will the free version get capped later?",
       "The Free plan keeps its 150,000-character per-conversion allowance; Pro is the whole-book option."),
      ("How do I cancel Pro?",
@@ -524,9 +520,9 @@ def simple(slug, title, desc, h1, body):
 urls.append(simple("terms", "Terms of Service — EPUBtoAudiobook",
     "Terms for using EPUBtoAudiobook: convert only books you own or have rights to; DRM removal is not offered.",
     "Terms of Service", """
-<p><em>Last updated: December 30, 2026.</em></p>
+<p><em>Last updated: December 31, 2026.</em></p>
 <h2>The service</h2>
-<p>EPUBtoAudiobook converts EPUB, PDF and text files you provide into audio. The Free plan requires no account and allows up to 150,000 characters per conversion at standard speed with core voices, for personal use. Pro is a paid subscription ($4.99/month or $39/year) that today removes the character cap, unlocks all 8 voices and includes commercial use. The following are planned features (coming soon) and are not yet available: whole-book cloud conversion, more languages, batch library conversion, a pronunciation dictionary, project history, M4B mastering and (for yearly) a priority cloud queue. Planned features may change before launch and are not part of the current paid entitlement. You may sign in with Google to see your plan and expiry; guests who pay at checkout claim Pro by signing in with the checkout email.</p>
+<p>EPUBtoAudiobook converts EPUB, PDF and text files you provide into audio. The Free plan requires no account and allows up to 150,000 characters per conversion at standard speed with core voices, for personal use. Pro is a paid subscription ($4.99/month or $39/year) that today removes the character cap, unlocks all 8 voices and includes commercial use. The following are planned features (coming soon) and are not yet available: whole-book cloud conversion, more languages, batch library conversion, a pronunciation dictionary, project history, M4B mastering and (for yearly) a priority cloud queue. Planned features may change before launch, are not part of the current paid entitlement, and should not be relied on when deciding to buy Pro today. You may sign in with Google to see your plan and expiry; guests who pay at checkout claim Pro by signing in with the checkout email.</p>
 <h2>Your content and rights</h2>
 <p>Only convert books and documents you own or have the right to use. You are responsible for how you use the audio you generate, including store policies on AI narration if you publish it. We do not remove DRM and do not support DRM-protected files.</p>
 <h2>Subscriptions, cancellation and refunds</h2>
@@ -540,9 +536,9 @@ urls.append(simple("terms", "Terms of Service — EPUBtoAudiobook",
 <p>Questions: <!--email_off--><a href="mailto:hello@epubtoaudiobook.online">hello@epubtoaudiobook.online</a><!--/email_off-->.</p>"""))
 
 urls.append(simple("privacy", "Privacy Policy — EPUBtoAudiobook",
-    "EPUBtoAudiobook privacy: conversion runs on your device today; planned cloud conversion will upload only the text needed.",
+    "EPUBtoAudiobook privacy: conversion runs on your device and your book files are not uploaded.",
     "Privacy Policy", """
-<p><em>Last updated: December 30, 2026.</em></p>
+<p><em>Last updated: December 31, 2026.</em></p>
 <h2>Your files</h2>
 <p>Today, on both Free and Pro, EPUB, PDF and text files you open here are parsed and narrated on your device and are not uploaded to our servers. Planned Pro cloud conversion is coming soon; when it launches, only the text needed to generate your audiobook will be uploaded for processing, and this policy will be updated before launch. The voice model is downloaded from a public CDN (jsDelivr / Hugging Face) on first use and cached by your browser.</p>
 <h2>What we collect</h2>
@@ -578,7 +574,7 @@ open(os.path.join(ROOT, "_headers"), "w").write(
 open(os.path.join(ROOT, "README.md"), "w").write(
     "# EPUBtoAudiobook\n\nEPUB/PDF/text to audiobook converter — start free, Pro removes the character cap. "
     "(Kokoro-82M TTS). Live at https://epubtoaudiobook.online\n\n"
-    "- Free: 150,000 characters per conversion, no sign-in\n- Pro: no character cap, all 8 voices, commercial use; cloud/batch/mastering coming soon (planned)\n"
+    "- Free: 150,000 characters per conversion, no sign-in\n- Pro: no character cap, all 8 voices, commercial use; no other Pro features are currently included\n"
     "- Chapter WAV downloads + M4B export with chapter markers\n"
     "- Pages: ai audiobook, epub/ebook/pdf/text to audiobook, audiobook maker/generator, epub to audio\n")
 print("\n".join(urls))
