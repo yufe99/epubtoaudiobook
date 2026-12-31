@@ -13,8 +13,9 @@ sign_in_ready=true，产品金额 4.99/39.00 USD subscription。
   章节 WAV+基础 M4B、个人使用（首页/内页/定价/对比表/FAQ/
   条款/README 一致）。修掉 account 页 "unlimited" 与信任条
   "8 natural voices" 两处矛盾。
-- Pro 统一：无字符上限、云端整本一键、全音色多语言、批量、
-  发音词典+章节编辑、M4B 母带、项目历史、商用；年付加优先队列。
+- Pro 当前权益统一：无字符上限、全部8音色、WAV+M4B、商用
+  （云端/批量/发音词典/项目历史/M4B母带/多语言/优先队列均为
+  planned，非当前权益）。
 - 价格全站仅 $0/$3.25(年付折算)/$4.99/$39，无旧价。
 - 条款：自动续费、取消 hello@epubtoaudiobook.online 主题
   Cancel Pro 提前 24h、14 天全额退款、违约责任、DRM 不移除。
@@ -35,3 +36,12 @@ sign_in_ready=true，产品金额 4.99/39.00 USD subscription。
 ## 2026-12-30 退回整改
 - 条款新增 Privacy and your data rights 章节（访问/更正/删除/反对限制/可携，GDPR/CCPA，30天回复，不卖数据）；隐私页同步 Your data rights。
 - Pro 现权益统一：无字符上限、全部8音色、商用、WAV+M4B。云端整本/批量书库/多语言/发音词典/项目历史/M4B母带/年付优先队列全站改 Coming soon (planned)，首页/定价/对比表/内页/FAQ/条款/隐私/账户页一致，价格 $4.99/$39 不变。
+
+## 2026-12-31 03:37 退回整改
+- 上轮 planned 口径仍被退：本轮把未上线功能名从首页/定价卡/对比表/
+  内页/FAQ/JSON-LD/工具状态条/账户页动态文案全部删除，只在条款保留
+  planned 非当前权益声明、隐私保留未来云端披露。
+- API accountView 删除 cloud_fast_lane/cloud_voices/batch_queue/
+  pronunciation_dictionary/priority_queue=true 字段，改当前权益字段 +
+  planned_features_not_included 清单；account.js 徽标改 billing_period。
+- 价格 $4.99/$39 不变。
