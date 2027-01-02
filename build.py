@@ -138,7 +138,7 @@ urls = []
 
 # ---------------- Home: ai audiobook hub ----------------
 urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
-    "Turn an EPUB, PDF, TXT or ebook you own into an AI audiobook with real chapters. Start free; Pro ($4.99/mo) removes the character cap with WAV and M4B export.",
+    "Create an AI audiobook from an EPUB, ebook, PDF or text file you own. Start free; Pro removes the character cap with chapter WAV and M4B export.",
     "AI Audiobook",
     "Turn a book you own into an AI audiobook and listen anywhere. Start free with no account — upgrade to Pro when you want a whole novel converted without the character cap. Comparing generator plans and limits? See the <a href=\"/ai-audiobook-generator/\">AI audiobook generator</a> page.",
     "book",
