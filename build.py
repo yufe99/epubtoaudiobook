@@ -138,11 +138,21 @@ urls = []
 
 # ---------------- Home: ai audiobook hub ----------------
 urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
-    "Create an AI audiobook from an EPUB, ebook, PDF or text file you own. Start free; Pro removes the character cap with chapter WAV and M4B export.",
+    "Turn an EPUB, PDF, TXT or ebook you own into an AI audiobook with real chapters. Start free; Pro ($4.99/mo) removes the character cap with WAV and M4B export.",
     "AI Audiobook",
     "Turn a book you own into an AI audiobook and listen anywhere. Start free with no account — upgrade to Pro when you want a whole novel converted without the character cap. Comparing generator plans and limits? See the <a href=\"/ai-audiobook-generator/\">AI audiobook generator</a> page.",
     "book",
     """
+<h2>What an AI audiobook is — and what it is not</h2>
+<p>An <strong>AI audiobook</strong> is a book you already own, read aloud by a natural synthetic voice and saved as real audio files you keep. It is not a subscription catalogue and it is not a stream you lose when a plan ends: you bring the EPUB, PDF or text file, choose a voice, and download chapter audio for your phone, car or audiobook player. That makes an AI audiobook the practical answer for the books commercial audio never reaches — backlist novels, indie releases, out-of-print favourites, course readers, a friend's self-published memoir, and the long read that has sat on your shelf for a year. A great human narrator still wins on drama and character acting; nobody should pretend otherwise. But for finishing a backlog on walks, drives and chores, a clear, consistent AI audiobook that exists tonight beats a perfect production that may never be recorded.</p>
+<p>Expect honest limits, too. Dialogue will not get a different actor per character, an invented fantasy name may be pronounced the way it looks rather than the way the author intended, and tables, equations and footnotes are prose-hostile in any audio format. What you do get is steady pacing, clean chapter breaks, speed control, and files that are yours to keep and replay offline.</p>
+<h2>How to make an AI audiobook from a book you own</h2>
+<h3>1. Start from the cleanest source file</h3>
+<p>Source quality decides listening quality. A DRM-free EPUB is the best starting point because the file already knows where chapters begin and what is front matter to skip, so the <a href="/epub-to-audiobook/">EPUB to audiobook converter</a> can title each track correctly. A text-based PDF works well for reports and course packs through the <a href="/pdf-to-audiobook/">PDF to audiobook page</a>, while a plain-text edition belongs on the <a href="/txt-to-audiobook/">TXT to audiobook page</a>, where “Chapter 1”, “Chapter 2” lines become chapter titles. If you only need audio files rather than a chaptered book, the <a href="/epub-to-mp3/">EPUB to MP3 guide</a> explains the WAV and M4B files you receive and how to use them in any player, and <a href="/pdf-to-audio/">PDF to audio</a> covers shorter documents that were never books at all.</p>
+<h3>2. Check the chapter list before you generate</h3>
+<p>Drop the file into the tool above and read the chapter list before spending any generation time. Uncheck covers, copyright pages and tables of contents you do not want read aloud, rename a chapter whose heading came through as “Chapter 12 (continued)”, and make sure a prologue has not been merged into chapter one. Two minutes of tidying here is the difference between an AI audiobook that feels produced and one that opens with three minutes of publishing furniture. For PDFs with running headers and page numbers baked into every page, run the text through the <a href="/pronunciation-dictionary/">text cleanup and pronunciation page</a> first: it strips repeated headers, page numbers and footnote markers and lets you respell names the voice would otherwise mangle.</p>
+<h3>3. Preview a voice, then generate chapter by chapter</h3>
+<p>Use the sample chapter to hear a voice against real prose before committing to a whole novel — a voice that suits a business book can feel wrong for a gothic romance. Four core voices are included on Free; Pro unlocks all 8 voices, including British options that suit British spelling and settings. Generation runs chapter by chapter and finished chapters download immediately, so you can start listening to chapter one while the rest of your AI audiobook is still being made. Keep the speed at 1.00× for the first chapter; most listeners settle between 1.05× and 1.25× once they know the narrator, and you can regenerate a chapter rather than living with a pace you dislike.</p>
 <h2>Free to start, Pro when the book is long</h2>
 <p>The Free plan converts up to 150,000 characters at a time at standard speed — plenty for articles, papers and the first chapters of a novel. When you want the whole book in one conversion, <strong>Pro</strong> removes the character cap and unlocks all 8 voices and commercial use. No credits to count, no per-character meter — one flat price.</p>
 <div class="grid">
@@ -155,7 +165,25 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
 <tr><td><a href="/epub-to-audiobook/">EPUB</a></td><td>Novels and ebooks — cleanest chapters for an EPUB to audiobook conversion</td><td>Must be DRM-free</td></tr>
 <tr><td><a href="/ebook-to-audiobook/">Ebook</a></td><td>Any DRM-free ebook you own</td><td>Kindle AZW/KFX not supported</td></tr>
 <tr><td><a href="/pdf-to-audiobook/">PDF</a></td><td>Reports, papers, course packs</td><td>Scanned PDFs need OCR first</td></tr>
-<tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr></table>
+<tr><td><a href="/text-to-audiobook/">Plain text</a></td><td>Articles, drafts, pasted chapters</td><td>Add “Chapter N” lines for splitting</td></tr>
+<tr><td><a href="/txt-to-audiobook/">TXT file</a></td><td>Whole text editions, public-domain books</td><td>Chapter headings must be on their own lines</td></tr>
+<tr><td><a href="/epub-to-mp3/">EPUB to MP3</a></td><td>Listeners who want plain audio files</td><td>You receive WAV chapters and M4B, playable everywhere</td></tr>
+<tr><td><a href="/pdf-to-audio/">PDF to audio</a></td><td>Short documents, papers, handouts</td><td>Scanned pages need OCR before conversion</td></tr></table>
+<h2>How long will your AI audiobook be?</h2>
+<p>Length is easy to estimate before you convert: roughly 850 characters of English prose become one minute of narration at 1.00× speed. That means the Free limit of 150,000 characters per conversion is about three hours of listening — a novella, a long report, or the first third of most novels. A typical 300-page novel runs 450,000 to 550,000 characters, which becomes an AI audiobook of roughly nine to eleven hours, and a doorstop fantasy at 900,000 characters lands near eighteen hours. Pro removes the character cap, so the whole book converts in one run instead of three or four Free-sized pieces that you must stitch together yourself. If you listen at 1.25×, divide those runtimes by 1.25: the eleven-hour novel becomes a working week of commutes, which is exactly why chapter markers matter more than raw speed.</p>
+<h3>Chapter WAV files or one M4B?</h3>
+<p>Every conversion gives you a WAV file per chapter plus an M4B export of the whole book with chapter markers. Choose WAV chapters when you want maximum compatibility, easy trimming, or one file per commute; choose M4B when your player — Apple Books, VLC and most dedicated audiobook apps — can show a chapter list, remember your position and resume mid-sentence. Many listeners download both: the M4B for the phone, the WAV chapters as an archive they can re-encode later. Either way the files are downloads, not streams, so an AI audiobook you make today still plays on a plane, in a tunnel, or after you cancel Pro.</p>
+<h2>Who an AI audiobook actually helps</h2>
+<h3>Readers finishing a backlog</h3>
+<p>Most owned books never get a commercial audio edition, and the ones that do may sit behind a separate purchase or a regional catalogue. Turning a book you already own into an AI audiobook turns dead shelf time into listening time, especially for series fiction where only the first volume was ever recorded.</p>
+<h3>Authors proof-listening their own manuscript</h3>
+<p>Hearing your own prose read back exposes repeated words, sagging dialogue and sentences that run out of breath long before a reader complains. Indie authors use an AI audiobook draft to proof a near-final manuscript, and if you publish through Amazon, pair it with the <a href="/kdp-royalty-calculator/">KDP royalty calculator</a> to sanity-check what a finished edition needs to earn before you budget for human narration. Pro includes commercial use, so an AI audiobook you generate on Pro can be sold or given to your readers; Free is for personal use.</p>
+<h3>Students and professionals with long documents</h3>
+<p>Course readers, standards, white papers and reports are rarely recorded by anyone. Making an AI audiobook from them, chapter by chapter, lets you revise on a walk and arrive at the seminar having actually finished the reading, instead of skimming the PDF at midnight.</p>
+<h2>Getting names and tricky text right</h2>
+<p>Unusual names are the most common complaint about any AI audiobook, and they are fixable before you generate. The <a href="/pronunciation-dictionary/">pronunciation and cleanup page</a> lets you respell a name the way it should sound — “Saoirse” as “SEER-sha”, a place name, a technical term — preview the cleaned text, and paste it into the converter. A <em>saved</em> pronunciation dictionary that applies automatically inside the main converter is a <strong>planned feature (coming soon)</strong>, not a current Free or Pro entitlement, so today the respelling step is manual and per book. The same honesty applies to the rest of the roadmap: whole-book cloud conversion, batch library conversion, more languages and project history are planned features listed in the <a href="/terms/">Terms</a>, and none of them is part of what Pro includes today. Buy Pro for what it does now — no character cap, all 8 voices, commercial use — not for a roadmap.</p>
+<h2>Rights, DRM and books you may convert</h2>
+<p>Only convert books you own or have the right to use. DRM-free EPUBs from publishers who sell them that way, public-domain titles from Project Gutenberg and Standard Ebooks, your own manuscripts and documents you wrote all convert cleanly. Kindle AZW/KFX files, Apple Books and Kobo DRM titles cannot be opened, and we do not remove DRM; if a store book matters to you, check whether the publisher also includes a DRM-free EPUB before you plan an AI audiobook around it. Keeping that boundary clear protects your library and keeps the tool available for the books it is meant for.</p>
 <h2>Pricing</h2>""" + PRICING_CARDS,
     [("What does the Free plan include?",
       "Up to 150,000 characters per conversion at standard speed, 4 core voices, chapter WAV downloads and basic M4B export — no account needed. Pro removes the character cap and unlocks all 8 voices."),
@@ -166,7 +194,17 @@ urls.append(page("", "AI Audiobook — Turn EPUB, PDF & Ebooks into Audiobooks",
      ("Can I convert a Kindle book?",
       "Only if you have a DRM-free EPUB of it. We do not remove DRM, and Kindle AZW/KFX files are not supported. Public-domain books from Project Gutenberg work perfectly."),
      ("How long does a novel take?",
-      "Roughly 850 characters become one minute of audio. On the Free plan generation runs at standard speed, chapter by chapter, and finished chapters download immediately. Pro removes the character cap for the whole book.")]))
+      "Roughly 850 characters become one minute of audio. On the Free plan generation runs at standard speed, chapter by chapter, and finished chapters download immediately. Pro removes the character cap for the whole book."),
+     ("How many hours is a typical AI audiobook?",
+      "A 300-page novel of about 500,000 characters becomes roughly ten hours of narration at 1.00\u00d7 speed. The Free limit of 150,000 characters per conversion covers about three hours at a time; Pro removes the cap so a whole novel converts in one run."),
+     ("Can I sell an AI audiobook I make here?",
+      "Yes, on Pro: commercial use is included, so authors can sell or distribute an AI audiobook of their own book. The Free plan is for personal use. You must own the rights to the text you convert either way."),
+     ("Why does the voice mispronounce a name?",
+      "Unusual and invented names are read the way they look. Respelling the name phonetically on the pronunciation and cleanup page fixes it for that book today; a saved pronunciation dictionary inside the converter is a planned feature (coming soon), not a current entitlement."),
+     ("WAV chapters or M4B \u2014 which should I download?",
+      "Download WAV chapters for maximum compatibility and one file per chapter, or the M4B for a single file with chapter markers that Apple Books, VLC and most audiobook players understand. Both are included on Free and Pro."),
+     ("What is planned but not included yet?",
+      "Whole-book cloud conversion, batch library conversion, more languages, project history and a saved pronunciation dictionary are planned features (coming soon) listed in the Terms. They are not part of the current Pro entitlement; Pro today removes the character cap, unlocks all 8 voices and includes commercial use.")]))
 
 # ---------------- EPUB ----------------
 urls.append(page("epub-to-audiobook", "EPUB to Audiobook — Converter with Real Chapters",
