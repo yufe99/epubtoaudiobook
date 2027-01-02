@@ -8,7 +8,7 @@ NAV = [("EPUB", "/epub-to-audiobook/"), ("Ebook", "/ebook-to-audiobook/"), ("PDF
        ("Text", "/text-to-audiobook/"), ("Maker", "/audiobook-maker/"),
        ("Generator", "/ai-audiobook-generator/"), ("MP3", "/epub-to-mp3/"),
        ("TXT", "/txt-to-audiobook/"), ("Book", "/book-to-audiobook/"),
-       ("PDF Audio", "/pdf-to-audio/"), ("Cleanup", "/pronunciation-dictionary/"),
+       ("PDF Audio", "/pdf-to-audio/"), ("Cleanup", "/pronunciation-dictionary/"), ("KDP Royalty", "/kdp-royalty-calculator/"),
        ("Pricing", "/pricing/")]
 
 VOICES = [("af_heart", "Heart — warm American female (default)"),
@@ -651,6 +651,124 @@ urls.append(page("pronunciation-dictionary",
       "The cleanup preview is free with no sign-in. Conversion is Free up to 150,000 characters per conversion; Pro ($4.99/month or $39/year) removes the character cap and unlocks all 8 voices. The planned saved dictionary is not part of the current Pro entitlement.")],
     tool_html=CLEANUP_TOOL))
 
+
+
+KDP_TOOL = """
+<section class="tool" id="tool">
+  <div class="row" style="margin-top:0">
+    <label>Format <select id="kdp-format"><option value="ebook">Kindle eBook</option><option value="paperback" selected>Paperback (black ink)</option></select></label>
+    <label>List price $ <input id="kdp-price" type="number" min="0" step="0.01" value="14.99" style="width:110px"></label>
+    <label id="kdp-pages-wrap">Pages <input id="kdp-pages" type="number" min="24" max="828" step="1" value="300" style="width:90px"></label>
+    <label id="kdp-trim-wrap">Trim <select id="kdp-trim"><option value="regular">Regular (up to 6.12 x 9 in)</option><option value="large">Large trim</option></select></label>
+    <label id="kdp-mb-wrap" style="display:none">eBook file size MB <input id="kdp-mb" type="number" min="0" step="0.1" value="2" style="width:90px"></label>
+    <label id="kdp-channel-wrap">Channel <select id="kdp-channel"><option value="amazon">Amazon store</option><option value="expanded">Expanded Distribution (40%)</option></select></label>
+    <label>Copies / month <input id="kdp-copies" type="number" min="0" step="1" value="30" style="width:90px"></label>
+  </div>
+  <div class="grid" style="margin:18px 0 0">
+    <div class="card"><h3>Royalty per copy</h3><p id="kdp-royalty" style="font-size:34px;font-weight:700;margin:6px 0">$4.39</p><p class="small" id="kdp-formula"></p></div>
+    <div class="card"><h3>Estimated monthly royalties</h3><p id="kdp-monthly" style="font-size:34px;font-weight:700;margin:6px 0">$131.70</p><p class="small">Before tax withholding. Copies are your guess, not a forecast.</p></div>
+    <div class="card"><h3>What KDP deducts</h3><p id="kdp-deduct" style="font-size:20px;font-weight:700;margin:6px 0"></p><p class="small" id="kdp-note"></p></div>
+  </div>
+  <p class="status" id="kdp-warn" aria-live="polite"></p>
+  <p class="small">Amazon.com (US dollars), black-ink paperback, rules checked January 2027. Estimate only — KDP's own calculator and your bookshelf report are the final word. Not affiliated with Amazon.</p>
+</section>
+<div class="trust"><span>✓ Free, no sign-in</span><span>✓ eBook 70% / 35% bands</span><span>✓ Paperback printing cost included</span><span>✓ Runs in your browser</span></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2)}
+function calc(){
+  var fmt=$('kdp-format').value, price=Math.max(0,parseFloat($('kdp-price').value)||0),
+      copies=Math.max(0,parseFloat($('kdp-copies').value)||0), royalty=0, warn='';
+  $('kdp-pages-wrap').style.display=$('kdp-trim-wrap').style.display=$('kdp-channel-wrap').style.display=(fmt==='paperback'?'':'none');
+  $('kdp-mb-wrap').style.display=(fmt==='ebook'?'':'none');
+  if(fmt==='ebook'){
+    var mb=Math.max(0,parseFloat($('kdp-mb').value)||0);
+    if(price>=2.99&&price<=12.99){
+      var delivery=Math.max(0.01,Math.round(mb*0.15*100)/100);
+      royalty=0.70*(price-delivery);
+      $('kdp-formula').textContent='70% x ('+money(price)+' - '+money(delivery)+' delivery)';
+      $('kdp-deduct').textContent=money(delivery)+' delivery fee';
+      $('kdp-note').textContent='$0.15 per MB on Amazon.com, 70% option only. The eBook must also be at least 20% cheaper than any print edition.';
+    }else{
+      royalty=0.35*price;
+      $('kdp-formula').textContent='35% x '+money(price)+' (outside the 70% band)';
+      $('kdp-deduct').textContent='No delivery fee at 35%';
+      $('kdp-note').textContent='The 70% band on Amazon.com is $2.99 to $12.99 since 7 July 2026.';
+      warn='Price cliff: at $12.99 a 2 MB eBook earns about $8.88; one cent higher it drops to the 35% rate, about $4.55. Below $2.99 the same drop applies.';
+    }
+  }else{
+    var pages=Math.min(828,Math.max(24,parseInt($('kdp-pages').value)||24)), large=$('kdp-trim').value==='large';
+    var print=pages<=110?(large?2.84:2.30):1.00+pages*(large?0.017:0.012);
+    print=Math.round(print*100)/100;
+    var expanded=$('kdp-channel').value==='expanded';
+    var rate=expanded?0.40:(price>=9.99?0.60:0.50);
+    royalty=rate*price-print;
+    $('kdp-formula').textContent=Math.round(rate*100)+'% x '+money(price)+' - '+money(print)+' printing';
+    $('kdp-deduct').textContent=money(print)+' printing cost';
+    $('kdp-note').textContent=pages<=110?'Black ink, 24-110 pages: flat printing cost.':'Black ink: $1.00 + '+pages+' pages x '+(large?'$0.017':'$0.012')+'.';
+    if(!expanded&&price<9.99)warn='Price cliff: paperbacks under $9.99 earn 50% on Amazon.com, at $9.99 they earn 60%. One cent can be worth a dollar a copy.';
+    if(expanded)warn='Expanded Distribution pays 40% minus printing. Price for the Amazon store first; treat expanded sales as a bonus.';
+    if(royalty<0)warn='Negative royalty: this price does not cover printing. KDP will not let you list below its minimum list price — raise the price or cut pages/trim.';
+  }
+  royalty=Math.round(royalty*100)/100;
+  $('kdp-royalty').textContent=money(royalty);
+  $('kdp-monthly').textContent=money(royalty*copies);
+  $('kdp-warn').textContent=warn;
+}
+['kdp-format','kdp-price','kdp-pages','kdp-trim','kdp-mb','kdp-channel','kdp-copies'].forEach(function(id){
+  $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+})();
+</script>
+"""
+
+urls.append(page("kdp-royalty-calculator",
+    "KDP Royalty Calculator — eBook & Paperback Royalties (2027 Rules)",
+    "Free KDP royalty calculator for Amazon.com: Kindle eBook 70% and 35% bands with delivery fee, paperback 60%/50% minus black-ink printing cost, Expanded Distribution and monthly estimate. No sign-in.",
+    "KDP Royalty Calculator",
+    "Pricing a self-published book is guessing until you see the per-copy number. Enter your list price above — the calculator applies the current Amazon.com rules, including the July 2026 change that raised the 70% eBook band to $12.99 and the paperback split at $9.99, so you can price with the cliffs in view instead of falling off them.",
+    "book",
+    """
+<h2>The three formulas, in plain English</h2>
+<table><tr><th>Format (Amazon.com)</th><th>Royalty per copy</th><th>When it applies</th></tr>
+<tr><td>Kindle eBook, 70% option</td><td>70% x (list price - delivery fee)</td><td>List price $2.99-$12.99, and at least 20% below any print edition. Delivery is $0.15 per MB.</td></tr>
+<tr><td>Kindle eBook, 35% option</td><td>35% x list price</td><td>Any price outside that band, or where the 70% conditions are not met. No delivery fee.</td></tr>
+<tr><td>Paperback, Amazon store</td><td>60% x list price - printing cost</td><td>List price $9.99 or more.</td></tr>
+<tr><td>Paperback, Amazon store</td><td>50% x list price - printing cost</td><td>List price $9.98 or less.</td></tr>
+<tr><td>Paperback, Expanded Distribution</td><td>40% x list price - printing cost</td><td>Bookstores and libraries outside Amazon.</td></tr></table>
+<p>Two of those rows are recent. Before 7 July 2026 the 70% eBook band stopped at $9.99; most royalty guides and calculators written before then will tell you a $12.99 eBook earns 35%, which is now wrong on Amazon.com. And the paperback rate is no longer a flat 60%: price a paperback at $9.98 and you have quietly taken a ten-point pay cut. If a calculator does not mention either change, do not trust its numbers.</p>
+<h2>Printing cost: the part authors forget</h2>
+<p>A paperback royalty is not 60% of the price. KDP prints each copy when it sells and takes that cost out of your share, so page count is a pricing decision, not just an editorial one. For black ink on white or cream paper sold on Amazon.com:</p>
+<table><tr><th>Trim</th><th>24-110 pages</th><th>Over 110 pages</th></tr>
+<tr><td>Regular (up to 6.12 x 9 in)</td><td>$2.30 flat</td><td>$1.00 + $0.012 per page</td></tr>
+<tr><td>Large trim</td><td>$2.84 flat</td><td>$1.00 + $0.017 per page</td></tr></table>
+<p>Worked example: a 300-page novel at regular trim costs $1.00 + 300 x $0.012 = $4.60 to print. At $14.99 it earns 60% x $14.99 - $4.60 = <strong>$4.39 a copy</strong>. The same book at $9.98 earns 50% x $9.98 - $4.60 = $0.39 — you would need to sell eleven copies to make what one $14.99 copy pays. Colour interiors cost far more per page than black ink; this calculator covers black ink only, so check KDP's own printing-cost calculator before pricing a colour book.</p>
+<h2>The delivery fee and your file size</h2>
+<p>On the 70% option KDP deducts $0.15 per megabyte of the converted eBook file before paying your 70%. A text-only novel is usually under 1 MB, so the fee is pennies. An image-heavy book is different: a 20 MB file pays $3.00 in delivery on every sale, which can erase the advantage of the 70% rate entirely. If your eBook is large, compress images before uploading and re-check the file size KDP reports — then run the numbers above with the real size, not a guess.</p>
+<h2>Pricing without falling off a cliff</h2>
+<div class="grid">
+<div class="card"><h3>eBooks: stay in the band</h3><p>$2.99-$12.99 earns 70% minus delivery. Pricing at $13.99 to look premium costs you roughly half your per-copy income. If the market will not pay $12.99, the answer is rarely $0.99 at 35% either — that is $0.35 a copy before anyone has heard of you.</p></div>
+<div class="card"><h3>Paperbacks: clear $9.99</h3><p>The 50%/60% split means a $9.99 paperback often out-earns a $12.99 one per copy once printing is counted, and it converts better. Price from the royalty you need, then check the sticker still looks like a book, not a toll.</p></div>
+<div class="card"><h3>Count copies honestly</h3><p>The monthly figure above multiplies your royalty by a copy count you supply. It is arithmetic, not a forecast: most self-published books sell in single digits a month. Use it to compare prices, not to plan rent.</p></div>
+</div>
+<h2>Where an audiobook fits the same book</h2>
+<p>Authors pricing a KDP book are usually deciding what else the same manuscript can earn. An audio edition is the usual second format, and it does not have to wait for a narrator budget: convert the EPUB you already have with the <a href="/epub-to-audiobook/">EPUB to audiobook converter</a>, clean names and headers first with the <a href="/pronunciation-dictionary/">pronunciation dictionary tool</a>, and listen to a chapter before you commit. Check your store's AI-narration disclosure rules before publishing any AI-narrated edition, and only convert books you own or have the rights to.</p>
+<h2>Honest limits of this calculator</h2>
+<p>Amazon.com in US dollars only. Other marketplaces have their own bands, thresholds and delivery fees, and eBook formulas there also subtract VAT included in the price. Black-ink paperbacks only; hardcover printing costs differ. Kindle Unlimited page reads, print replica, and tax withholding are not included. Rules checked January 2027 against KDP's published royalty and printing-cost pages — Amazon can change them, and your KDP bookshelf is always the final word. This site is not affiliated with Amazon or KDP.</p>
+<p class="small">Related: <a href="/epub-to-audiobook/">EPUB to audiobook</a> · <a href="/ebook-to-audiobook/">Ebook to audiobook</a> · <a href="/pronunciation-dictionary/">Pronunciation dictionary &amp; PDF cleanup</a> · <a href="/pricing/">Pricing</a></p>
+""",
+    [("How much does KDP pay per book?",
+      "On Amazon.com a Kindle eBook priced $2.99-$12.99 earns 70% of the list price minus a $0.15-per-MB delivery fee; outside that band it earns 35% with no delivery fee. A paperback at $9.99 or more earns 60% of list price minus printing cost, below $9.99 it earns 50% minus printing, and Expanded Distribution pays 40% minus printing."),
+     ("Did the KDP 70% royalty band change?",
+      "Yes. On 7 July 2026 Amazon raised the top of the 70% eBook band on Amazon.com from $9.99 to $12.99. Calculators and guides written before that date understate royalties for eBooks priced $10-$12.99."),
+     ("How is KDP paperback printing cost calculated?",
+      "For black ink on Amazon.com: $2.30 flat for 24-110 pages at regular trim ($2.84 large trim), then $1.00 plus $0.012 per page at regular trim or $0.017 per page at large trim. A 300-page regular-trim paperback costs $4.60 to print."),
+     ("Why does my $9.98 paperback earn so little?",
+      "Paperbacks listed under $9.99 earn a 50% royalty rate on Amazon.com instead of 60%, and printing cost still comes out of your share. At $9.99 the rate jumps to 60%, so one cent of list price can be worth about a dollar per copy."),
+     ("Is this calculator free, and is it official?",
+      "It is free with no sign-in and runs in your browser. It is not affiliated with Amazon or KDP; it applies KDP's published Amazon.com formulas as checked in January 2027, and your KDP bookshelf report is the final word.")],
+    tool_html=KDP_TOOL))
 
 # ---------------- Pricing / Terms / Privacy (no tool box duplication issue: keep tool for pricing too) ----------------
 urls.append(page("pricing", "Pricing — Free to Start, Pro $4.99/month or $39/year",
