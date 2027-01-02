@@ -55,3 +55,14 @@ id in wrangler.toml). SESSION_SECRET set as Pages secret.
    WAFFO_PRIVATE_KEY prod secret + WAFFO_STORE_ID, flip
    WAFFO_ENVIRONMENT=prod, redeploy, admin-setup, verify live
    checkout amounts $4.99/$39, sweep stale test copy.
+
+## 2026-12-31 prod flip
+Waffo audit approved. WAFFO_PRIVATE_KEY secret already bound in
+Pages production. WAFFO_ENVIRONMENT=prod in wrangler.toml, deployed
+039d4fe3.epubtoaudiobook.pages.dev, pushed GitHub bca2cb4.
+Live /api/pay/status: environment=prod, test_mode=false,
+keysBound=true, sign_in_ready=true, ready=false, mode=setup,
+products $4.99 monthly / $39.00 yearly. NEXT: owner yufe99@gmail.com
+signed in on site opens /api/waffo/admin-setup (creates live
+products+webhook, setup-live KV), then pay/status ready=true mode=live,
+verify checkout amounts. Until then checkout button disabled honest.
